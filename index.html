@@ -173,7 +173,11 @@ table.mt .x { background: none; border: 1px solid var(--line); border-radius: 8p
 .scard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
 .scard .grip { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 12px 10px 6px 12px; cursor: grab; touch-action: none; user-select: none; border-top: 4px solid var(--std); }
 .scard .grip:active { cursor: grabbing; }
-.scard .sn { font: 700 15px var(--display); word-break: break-word; line-height: 1.15; }
+.scard .sn { font: 700 15px var(--display); word-break: break-word; line-height: 1.15; display: flex; align-items: center; gap: 7px; }
+.phdot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.phdot.big { width: 16px; height: 16px; }
+.phlegend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.phitem { display: inline-flex; align-items: center; gap: 6px; }
 .scard .x { background: none; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); cursor: pointer; width: 24px; height: 24px; flex-shrink: 0; }
 .scard .sb { padding: 0 12px 10px; display: flex; flex-direction: column; gap: 6px; }
 .scard .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
@@ -274,6 +278,7 @@ details p { max-width: 75ch; color: var(--muted); }
       <div>
         <h2>My table</h2>
         <p class="small">You're always at the bottom. Add the players you're sitting with, then drag them into the spots they're in around you. Your table is saved in this browser.</p>
+        <div class="phlegend" id="phlegend" aria-label="Phenom player colors by style"></div>
       </div>
       <div class="tbctl">
         <label class="small" for="nseats">Table</label>
@@ -325,6 +330,9 @@ details p { max-width: 75ch; color: var(--muted); }
   };
   const STYLES = [['Loose-aggressive', '--lag'], ['Loose-passive', '--lap'], ['Tight-aggressive', '--tag'], ['Tight-passive', '--tap'], ['Limper', '--limp'], ['Standard', '--std']];
   const styleVar = Object.fromEntries(STYLES);
+  // Phenom Poker's player colors, one per style, so a seat here matches the tag you give that player in the Phenom client.
+  const PHENOM = {'Loose-aggressive': ['Red', '#e30001'], 'Loose-passive': ['Green', '#0dc257'], 'Tight-aggressive': ['Blue', '#3939e8'], 'Tight-passive': ['White', '#ffffff'], 'Limper': ['Yellow', '#e7e600'], 'Standard': ['Grey', '#232127']};
+  const phDot = (st, big) => { const p = PHENOM[st] || PHENOM.Standard; const d = el('span', 'phdot' + (big ? ' big' : '')); d.style.background = p[1]; d.title = 'Phenom color: ' + p[0]; d.setAttribute('aria-label', 'Phenom color ' + p[0]); return d; };
   const $ = id => document.getElementById(id);
   const fI = n => n == null ? '–' : Number(n).toLocaleString('en-US');
   const state = {acc: E.empty(), ids: new Set(), rows: [], pool: {C: {}, T: {}}, baseHands: 0, extraHands: 0, uploads: 0, limit: 48, fmt: 'all', styles: new Set(), q: '', sort: 'hands', seated: []};
@@ -476,12 +484,12 @@ details p { max-width: 75ch; color: var(--muted); }
     const both = T.fmt === 'both'; const k = T.fmt === 'tour' ? 'tour' : T.fmt === 'cash' ? 'cash' : (r.cash_hands >= 50 ? 'cash' : 'tour');
     const P = state.pool[k === 'cash' ? 'C' : 'T']; const st = (both ? r.style : r[k + '_style']) || r.style; const col = 'var(' + (styleVar[st] || '--std') + ')';
     const c = el('div', 'scard');
-    const g = el('div', 'grip'); g.style.borderTopColor = col; g.dataset.seat = i; g.title = 'Drag to another seat';
-    g.append(el('span', 'sn', r.player));
+    const ph = PHENOM[st] || PHENOM.Standard; const g = el('div', 'grip'); g.style.borderTopColor = ph[1]; g.dataset.seat = i; g.title = 'Drag to another seat';
+    const nm = el('span', 'sn'); nm.append(phDot(st, true), document.createTextNode(r.player)); g.append(nm);
     const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + r.player + ' from your table'); x.addEventListener('click', () => { T.seats[i] = null; saveSeats(); renderTable(); render(); }); x.addEventListener('pointerdown', e => e.stopPropagation());
     g.append(x); c.append(g);
     const b = el('div', 'sb');
-    const row = el('div', 'row'); const pill = el('span', 'pill', st); pill.style.color = col; row.append(pill); row.append(el('span', null, both ? fI(r.cash_hands + r.tour_hands) + ' hands' : fI(r[k + '_hands']) + ' ' + (k === 'cash' ? 'cash' : 'tourn.') + ' hands')); b.append(row);
+    const row = el('div', 'row'); const pill = el('span', 'pill', st + ' · ' + ph[0]); pill.style.color = col; row.append(pill); row.append(el('span', null, both ? fI(r.cash_hands + r.tour_hands) + ' hands' : fI(r[k + '_hands']) + ' ' + (k === 'cash' ? 'cash' : 'tourn.') + ' hands')); b.append(row);
     const mini = el('div', 'mini');
     const BL_ALL = ['27TD','A5TD','Badugi','Badeucy','O8','Badacey','2-7 Single Draw No',"Hold'em","Hold'em No",'Omaha Pot','Dramaha 2-7','Dramaha High','5 Card Omaha Hi/Lo Pot','FLO/DB'];
     const sel = T.games.length ? T.games : null; const games = sel || (both ? BL_ALL : null); const gkey = (sel ? sel.join(',') : 'all');
@@ -633,6 +641,7 @@ details p { max-width: 75ch; color: var(--muted); }
   }
 
   // ---------- controls ----------
+  STYLES.forEach(([s]) => { const p = PHENOM[s]; const it = el('span', 'phitem'); it.append(phDot(s), document.createTextNode(p[0] + ' = ' + s)); $('phlegend').append(it); });
   STYLES.forEach(([s, v]) => { const b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); const i = el('i'); i.style.background = 'var(' + v + ')'; b.append(i, document.createTextNode(s)); b.addEventListener('click', () => { if (state.styles.has(s)) state.styles.delete(s); else state.styles.add(s); b.setAttribute('aria-pressed', state.styles.has(s)); state.limit = 48; render(); }); $('styles').append(b); });
   let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; state.limit = 48; render(); }, 120); });
   $('fmt').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { state.fmt = b.dataset.v; $('fmt').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); state.limit = 48; render(); }));
