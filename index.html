@@ -460,10 +460,12 @@ details p { max-width: 75ch; color: var(--muted); }
   }
   // ---------- my table ----------
   // Mixes as Phenom runs them. Rotations were read from real hand histories (which games came up at one table or in one
-  // tournament); the Bellagio Mix list is from Phenom's announcement; Fun Mix is the rotation shown in Phenom's Table Info at Kilimanjaro 6max. Group: 'C' cash, 'T' tournament, 'F' game family.
+  // tournament); the Bellagio Mix list is from Phenom's announcement; Fun Mix is the rotation shown in Phenom's Table Info at Kilimanjaro 6max; Big Bet and Circus Mix lists are from a Phenom review. Group: 'C' cash, 'T' tournament, 'F' game family.
   const MIXDEF = [
     ['mix:bellagio', 'Bellagio Mix', ["Hold'em",'O8','7 Card Stud','Stud8','27Razz','Pot Limit Super Stud 8 or Better','27TD','Pot Limit 2-7 Triple Draw','Badugi',"Hold'em No",'Omaha Pot','5 Card Omaha Hi/Lo Pot','2-7 Single Draw No'], 'C'],
     ['mix:fun', 'Fun Mix', ['A5TD','27Razz','O8','Badeucy','Badugi','27TD','Stud8'], 'CT'],
+    ['mix:bigbet', 'Big Bet Mix', ['2-7 Single Draw No','Omaha Pot','5 Card Omaha Hi/Lo Pot',"Hold'em No",'5 Card Omaha Pot'], 'C'],
+    ['mix:circus', 'Circus Mix', ['Badeucy','FLO/DB','Dramaha High','Stud8','Badacey','Badugi','Dramaha 2-7','7 Card Stud Hi/Lo Regular'], 'C'],
     ['mix:td', 'Triple Draw Mix', ['27TD','A5TD','Badugi'], 'CT'],
     ['mix:draw5', 'Draw Mix (5 games)', ['27TD','A5TD','Badugi','Badeucy','Badacey'], 'T'],
     ['mix:horse', 'H.O.R.S.E.', ["Hold'em",'O8','Razz','7 Card Stud','Stud8'], 'T'],
@@ -558,7 +560,7 @@ details p { max-width: 75ch; color: var(--muted); }
     const dl = $('plist'); if (dl.childElementCount !== state.rows.length) { dl.replaceChildren(); state.rows.forEach(r => { const o = document.createElement('option'); o.value = r.player; dl.append(o); }); }
   }
   // ---------- game / mix picker for the table ----------
-  const GNAME = {'27TD':'2-7 Triple Draw','A5TD':'A-5 Triple Draw','Badugi':'Badugi','Badeucy':'Badeucy','Badacey':'Badacey','O8':'Omaha Hi/Lo','Stud8':'Stud Hi/Lo','7 Card Stud':'Stud','Razz':'Razz','27Razz':'2-7 Razz','2-7 Single Draw No':'2-7 Single Draw (NL)',"Hold'em":"Limit Hold'em","Hold'em No":"NL Hold'em",'Omaha Pot':'PLO','5 Card Omaha Hi/Lo Pot':'5-Card PLO8','Dramaha 2-7':'Dramaha 2-7','Dramaha High':'Dramaha High','Dramaha Badugi':'Dramaha Badugi','Archie 6s Hi/Lo':'Archie 6s','FLO/DB':'FLO Double Board','7 Card Stud Hi/Lo Regular':'Stud Hi/Lo Regular','Pot Limit 2-7 Triple Draw':'PL 2-7 Triple Draw','5 Card Omaha Hi/Lo Pot':'Big O (5-Card PLO8)','Pot Limit Super Stud 8 or Better':'PL Super Stud 8','Super 7 Card Stud':'Super Stud','Super 7 Card Stud Hi/Lo':'Super Stud 8','Super 7 Card Stud Hi/Lo Regular':'Super Stud Hi/Lo Regular','Super Razz':'Super Razz','Super 2-7 Razz':'Super 2-7 Razz'};
+  const GNAME = {'27TD':'2-7 Triple Draw','A5TD':'A-5 Triple Draw','Badugi':'Badugi','Badeucy':'Badeucy','Badacey':'Badacey','O8':'Omaha Hi/Lo','Stud8':'Stud Hi/Lo','7 Card Stud':'Stud','Razz':'Razz','27Razz':'2-7 Razz','2-7 Single Draw No':'2-7 Single Draw (NL)',"Hold'em":"Limit Hold'em","Hold'em No":"NL Hold'em",'Omaha Pot':'PLO','5 Card Omaha Hi/Lo Pot':'5-Card PLO8','Dramaha 2-7':'Dramaha 2-7','Dramaha High':'Dramaha High','Dramaha Badugi':'Dramaha Badugi','Archie 6s Hi/Lo':'Archie 6s','FLO/DB':'FLO Double Board','7 Card Stud Hi/Lo Regular':'Stud Hi/Lo Regular','Pot Limit 2-7 Triple Draw':'PL 2-7 Triple Draw','5 Card Omaha Hi/Lo Pot':'Big O (5-Card PLO8)','Pot Limit Super Stud 8 or Better':'PL Super Stud 8','Super 7 Card Stud':'Super Stud','Super 7 Card Stud Hi/Lo':'Super Stud 8','Super 7 Card Stud Hi/Lo Regular':'Super Stud Hi/Lo Regular','Super Razz':'Super Razz','Super 2-7 Razz':'Super 2-7 Razz','5 Card Omaha Pot':'PLO5'};
   const MIXES = MIXDEF;
   const STUDSET = new Set(['7 Card Stud','Stud8','Razz','27Razz','7 Card Stud Hi/Lo Regular','Super 7 Card Stud','Super 7 Card Stud Hi/Lo','Super Razz','Super 2-7 Razz','Razzdugi','Razzdeucey']);
   const FINAL = g => STUDSET.has(g) ? 4 : (g === '2-7 Single Draw No' ? 1 : 3);
