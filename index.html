@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
+html { scrollbar-gutter: stable; }
 /* Plan: a card-room scouting binder. Felt green accent, brass for highlights, cool paper neutrals.
    Layout: summary strip and upload panel on top, sticky filter bar, then a responsive grid of player cards. */
 :root {
@@ -70,11 +71,11 @@ a.btn { text-decoration: none; display: inline-block; }
 .tablebar { position: relative; z-index: 30; }
 details.gpick { position: relative; background: none; border: 0; border-radius: 0; padding: 0; }
 details.gpick > summary { font-weight: 400; }
-.gpick > summary { list-style: none; cursor: pointer; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gpick > summary { list-style: none; cursor: pointer; width: 260px; max-width: 100%; box-sizing: border-box; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gpick > summary::-webkit-details-marker { display: none; }
 .gpick > summary::after { content: ' ▾'; color: var(--muted); }
 .gpick > summary:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
-.gpanel { position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; width: 300px; max-height: 420px; overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.gpanel { position: absolute; left: 0; top: calc(100% + 6px); z-index: 20; width: 340px; max-width: calc(100vw - 32px); max-height: 420px; overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .gpanel h4 { margin: 0; font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .gpanel .chips { gap: 5px; }
 .gpanel .chip[aria-pressed="true"] { background: var(--felt); color: var(--paper); border-color: var(--felt); }
@@ -458,13 +459,22 @@ details p { max-width: 75ch; color: var(--muted); }
     c.append(body); return c;
   }
   // ---------- my table ----------
+  // Mixes as Phenom runs them. Rotations were read from real hand histories (which games came up at one table or in one
+  // tournament); the Bellagio Mix list is from Phenom's announcement. Group: 'C' cash, 'T' tournament, 'F' game family.
   const MIXDEF = [
-    ['mix:8game', '8-Game Mix', ['27TD',"Hold'em",'O8','Razz','7 Card Stud','Stud8',"Hold'em No",'Omaha Pot']],
-    ['mix:horse', 'H.O.R.S.E.', ["Hold'em",'O8','Razz','7 Card Stud','Stud8']],
-    ['mix:td', 'Triple Draw Mix', ['27TD','A5TD','Badugi','Badeucy','Badacey']],
-    ['mix:draw', 'All draw games', ['27TD','A5TD','Badugi','Badeucy','Badacey','2-7 Single Draw No','Pot Limit 2-7 Triple Draw','Archie 6s Hi/Lo']],
-    ['mix:stud', 'All stud games', ['7 Card Stud','Stud8','Razz','27Razz','7 Card Stud Hi/Lo Regular']],
-    ['mix:omaha', 'All Omaha games', ['O8','Omaha Pot','5 Card Omaha Hi/Lo Pot','FLO/DB','Dramaha High','Dramaha 2-7','Dramaha Badugi']]];
+    ['mix:bellagio', 'Bellagio Mix', ["Hold'em",'O8','7 Card Stud','Stud8','27Razz','Pot Limit Super Stud 8 or Better','27TD','Pot Limit 2-7 Triple Draw','Badugi',"Hold'em No",'Omaha Pot','5 Card Omaha Hi/Lo Pot','2-7 Single Draw No'], 'C'],
+    ['mix:lowhilo7', '7-Game (Kilimanjaro, Victoria Falls)', ['27TD','A5TD','Badugi','Badeucy','O8','Stud8','27Razz'], 'C'],
+    ['mix:td', 'Triple Draw Mix', ['27TD','A5TD','Badugi'], 'CT'],
+    ['mix:draw5', 'Draw Mix (5 games)', ['27TD','A5TD','Badugi','Badeucy','Badacey'], 'T'],
+    ['mix:horse', 'H.O.R.S.E.', ["Hold'em",'O8','Razz','7 Card Stud','Stud8'], 'T'],
+    ['mix:torse', 'T.O.R.S.E.', ['27TD','O8','Razz','7 Card Stud','Stud8'], 'T'],
+    ['mix:8game', '8-Game Mix', ['27TD',"Hold'em",'O8','Razz','7 Card Stud','Stud8',"Hold'em No",'Omaha Pot'], 'T'],
+    ['mix:9game', '9-Game Mix', ['27TD',"Hold'em",'O8','Razz','7 Card Stud','Stud8',"Hold'em No",'Omaha Pot','2-7 Single Draw No'], 'T'],
+    ['mix:10game', '10-Game Mix', ['27TD',"Hold'em",'O8','Razz','7 Card Stud','Stud8',"Hold'em No",'Omaha Pot','2-7 Single Draw No','Badugi'], 'T'],
+    ['mix:superstud', 'Super Stud Mix', ['Super 7 Card Stud','Super 7 Card Stud Hi/Lo','Super 7 Card Stud Hi/Lo Regular','Super Razz','Super 2-7 Razz'], 'T'],
+    ['mix:draw', 'All draw games', ['27TD','A5TD','Badugi','Badeucy','Badacey','2-7 Single Draw No','Pot Limit 2-7 Triple Draw','Archie 6s Hi/Lo'], 'F'],
+    ['mix:stud', 'All stud games', ['7 Card Stud','Stud8','Razz','27Razz','7 Card Stud Hi/Lo Regular'], 'F'],
+    ['mix:omaha', 'All Omaha games', ['O8','Omaha Pot','5 Card Omaha Hi/Lo Pot','FLO/DB','Dramaha High','Dramaha 2-7','Dramaha Badugi'], 'F']];
   const T = {n: 6, seats: new Array(5).fill(null), fmt: 'both', games: []};
   try { const sv = JSON.parse(localStorage.getItem('phenom-seats') || 'null'); if (sv && Array.isArray(sv.seats)) { T.n = [2, 6, 8, 9].includes(sv.n) ? sv.n : 6; T.seats = sv.seats.filter(x => x !== '__me__').slice(0, T.n - 1); while (T.seats.length < T.n - 1) T.seats.push(null); T.fmt = sv.fmt === 'cash' || sv.fmt === 'tour' ? sv.fmt : 'both'; T.games = Array.isArray(sv.games) ? sv.games.filter(x => typeof x === 'string') : (sv.game && sv.game !== 'all' ? (sv.game.startsWith('mix:') ? ((MIXDEF.find(m => m[0] === sv.game) || [, , []])[2]).slice() : [sv.game]) : []); } } catch (e) {}
   if (Array.isArray(state.seated) && state.seated.length && T.seats.every(x => !x)) state.seated.slice(0, T.n - 1).forEach((p, i) => { T.seats[i] = p; });
@@ -548,7 +558,7 @@ details p { max-width: 75ch; color: var(--muted); }
     const dl = $('plist'); if (dl.childElementCount !== state.rows.length) { dl.replaceChildren(); state.rows.forEach(r => { const o = document.createElement('option'); o.value = r.player; dl.append(o); }); }
   }
   // ---------- game / mix picker for the table ----------
-  const GNAME = {'27TD':'2-7 Triple Draw','A5TD':'A-5 Triple Draw','Badugi':'Badugi','Badeucy':'Badeucy','Badacey':'Badacey','O8':'Omaha Hi/Lo','Stud8':'Stud Hi/Lo','7 Card Stud':'Stud','Razz':'Razz','27Razz':'2-7 Razz','2-7 Single Draw No':'2-7 Single Draw (NL)',"Hold'em":"Limit Hold'em","Hold'em No":"NL Hold'em",'Omaha Pot':'PLO','5 Card Omaha Hi/Lo Pot':'5-Card PLO8','Dramaha 2-7':'Dramaha 2-7','Dramaha High':'Dramaha High','Dramaha Badugi':'Dramaha Badugi','Archie 6s Hi/Lo':'Archie 6s','FLO/DB':'FLO Double Board','7 Card Stud Hi/Lo Regular':'Stud Hi/Lo Regular','Pot Limit 2-7 Triple Draw':'PL 2-7 Triple Draw'};
+  const GNAME = {'27TD':'2-7 Triple Draw','A5TD':'A-5 Triple Draw','Badugi':'Badugi','Badeucy':'Badeucy','Badacey':'Badacey','O8':'Omaha Hi/Lo','Stud8':'Stud Hi/Lo','7 Card Stud':'Stud','Razz':'Razz','27Razz':'2-7 Razz','2-7 Single Draw No':'2-7 Single Draw (NL)',"Hold'em":"Limit Hold'em","Hold'em No":"NL Hold'em",'Omaha Pot':'PLO','5 Card Omaha Hi/Lo Pot':'5-Card PLO8','Dramaha 2-7':'Dramaha 2-7','Dramaha High':'Dramaha High','Dramaha Badugi':'Dramaha Badugi','Archie 6s Hi/Lo':'Archie 6s','FLO/DB':'FLO Double Board','7 Card Stud Hi/Lo Regular':'Stud Hi/Lo Regular','Pot Limit 2-7 Triple Draw':'PL 2-7 Triple Draw','5 Card Omaha Hi/Lo Pot':'Big O (5-Card PLO8)','Pot Limit Super Stud 8 or Better':'PL Super Stud 8','Super 7 Card Stud':'Super Stud','Super 7 Card Stud Hi/Lo':'Super Stud 8','Super 7 Card Stud Hi/Lo Regular':'Super Stud Hi/Lo Regular','Super Razz':'Super Razz','Super 2-7 Razz':'Super 2-7 Razz'};
   const MIXES = MIXDEF;
   const STUDSET = new Set(['7 Card Stud','Stud8','Razz','27Razz','7 Card Stud Hi/Lo Regular','Super 7 Card Stud','Super 7 Card Stud Hi/Lo','Super Razz','Super 2-7 Razz','Razzdugi','Razzdeucey']);
   const FINAL = g => STUDSET.has(g) ? 4 : (g === '2-7 Single Draw No' ? 1 : 3);
@@ -585,9 +595,12 @@ details p { max-width: 75ch; color: var(--muted); }
     const sig = JSON.stringify([T.games, Object.keys(state.gameTotals).length]); if (panel.dataset.sig === sig) return; panel.dataset.sig = sig;
     const ae = document.activeElement; const fkey = ae && panel.contains(ae) ? ae.dataset.k : null;
     panel.replaceChildren();
-    const h1 = el('h4', null, 'Quick picks'); const chips = el('div', 'chips');
-    MIXES.forEach(([, lab, gs]) => { const b = el('button', 'chip', lab); b.type = 'button'; b.dataset.k = 'm' + lab; b.setAttribute('aria-pressed', sameSet(gs, T.games)); b.addEventListener('click', () => setGames(sameSet(gs, T.games) ? [] : gs.slice())); chips.append(b); });
-    panel.append(h1, chips);
+    [['C', 'Cash game mixes'], ['T', 'Tournament mixes'], ['F', 'Game families']].forEach(([grp, title]) => {
+      const h1 = el('h4', null, title); const chips = el('div', 'chips');
+      MIXES.filter(m => m[3].includes(grp)).forEach(([, lab, gs]) => { const b = el('button', 'chip', lab + ' · ' + gs.length); b.type = 'button'; b.dataset.k = 'm' + grp + lab; b.title = gs.map(x => GNAME[x] || x).join(', '); b.setAttribute('aria-pressed', sameSet(gs, T.games)); b.addEventListener('click', () => setGames(sameSet(gs, T.games) ? [] : gs.slice())); chips.append(b); });
+      panel.append(h1, chips);
+    });
+    panel.append(el('p', 'small', 'Pick a mix, then tick or untick single games below to adjust it. Hover a mix to see its games.'));
     const h2 = el('h4', null, 'Games at your table (pick any)'); const list = el('div', 'glist');
     const shown = new Set(Object.entries(state.gameTotals).filter(([, n]) => n >= 1500).map(([g]) => g)); T.games.forEach(g => { if (state.gameTotals[g]) shown.add(g); });
     [...shown].sort((a, b) => (GNAME[a] || a).localeCompare(GNAME[b] || b)).forEach(g => {
