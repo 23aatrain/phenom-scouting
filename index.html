@@ -460,10 +460,10 @@ details p { max-width: 75ch; color: var(--muted); }
   }
   // ---------- my table ----------
   // Mixes as Phenom runs them. Rotations were read from real hand histories (which games came up at one table or in one
-  // tournament); the Bellagio Mix list is from Phenom's announcement. Group: 'C' cash, 'T' tournament, 'F' game family.
+  // tournament); the Bellagio Mix list is from Phenom's announcement; Fun Mix is the rotation shown in Phenom's Table Info at Kilimanjaro 6max. Group: 'C' cash, 'T' tournament, 'F' game family.
   const MIXDEF = [
     ['mix:bellagio', 'Bellagio Mix', ["Hold'em",'O8','7 Card Stud','Stud8','27Razz','Pot Limit Super Stud 8 or Better','27TD','Pot Limit 2-7 Triple Draw','Badugi',"Hold'em No",'Omaha Pot','5 Card Omaha Hi/Lo Pot','2-7 Single Draw No'], 'C'],
-    ['mix:lowhilo7', '7-Game (Kilimanjaro, Victoria Falls)', ['27TD','A5TD','Badugi','Badeucy','O8','Stud8','27Razz'], 'C'],
+    ['mix:fun', 'Fun Mix', ['A5TD','27Razz','O8','Badeucy','Badugi','27TD','Stud8'], 'CT'],
     ['mix:td', 'Triple Draw Mix', ['27TD','A5TD','Badugi'], 'CT'],
     ['mix:draw5', 'Draw Mix (5 games)', ['27TD','A5TD','Badugi','Badeucy','Badacey'], 'T'],
     ['mix:horse', 'H.O.R.S.E.', ["Hold'em",'O8','Razz','7 Card Stud','Stud8'], 'T'],
