@@ -23,7 +23,7 @@ function players() {
 
 async function get(url) {
   for (let i = 0; i < 3; i++) {
-    const r = await fetch(url, {headers: {'User-Agent': 'phenom-scouting (github.com/aatrain23/phenom-scouting)', Accept: 'application/json'}});
+    const r = await fetch(url, {headers: {'User-Agent': 'phenom-scouting (github.com/23aatrain/phenom-scouting)', Accept: 'application/json'}});
     if (r.status === 429) { await sleep(30000); continue; }
     if (r.status === 404) return null;
     if (!r.ok) throw new Error(r.status + ' ' + url);
