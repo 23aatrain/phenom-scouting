@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-7 Single Draw notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="index.html">← All strategy notes</a></p>
+  <h1>2-7 Single Draw</h1>
+  <p class="lead">My strategy notes (No-limit draw). Green boxes are changes from the Dec 21, 2026 research review; gold boxes are research I looked at and chose not to adopt.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#predraw">Predraw</a><a href="#postdraw">Postdraw</a><div class="games"><b>Other games</b><a href="2-7-triple-draw.html">2-7 Triple Draw</a><a href="badugi.html">Badugi</a><a href="2-7-single-draw.html" aria-current="page">2-7 Single Draw</a><a href="badeucy-badacey.html">Badeucy / Badacey</a><a href="stud-high.html">Stud High</a><a href="stud-8.html">Stud 8-or-Better</a><a href="razz.html">Razz and 2-7 Razz</a><a href="omaha.html">Omaha</a><a href="holdem.html">Hold&#x27;em</a></div></nav>
+    <article>
+<h2 id="predraw">Predraw</h2>
+<ul>
+<li><strong>Basics</strong><ul>
+<li>Don’t need to end up with 8 or 7 low at showdown</li>
+<li>Strong D2s decrease in value</li>
+<li>Rough D1s and pat 9-Js increase in value</li>
+<li>Never pitch a 9 predraw, keep pat Ts and sometimes D1 to a T draw</li>
+<li>Stack sizes dictate betting<ul>
+<li>Deeper = More emphasis on nutted potential<ul>
+<li>Strong D2s increase in value</li>
+<li>Rough D1s and weak pats decrease in value</li>
+</ul>
+</li>
+<li>Shorter<ul>
+<li>Rough D1s and weak pats increase in value</li>
+<li>Strong D2s decrease in value</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Smoothness is more important multiway than HU</li>
+</ul>
+</li>
+</ul>
+<h3>Opening ranges</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Seat</th>
+<th>Open</th>
+<th>Pat</th>
+<th>Draws</th>
+<th>Snows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lowjack</td>
+<td>~25%</td>
+<td>Good unbreakable Js (bottom J7654); all pat Ts and better</td>
+<td>Premium T draws. 9s: all non-gutshot and 9876 (bottom X9874), rough ones with a blocker (bottom X97655), and with a J (convertible). All 7 and 8 draws without an open-ender</td>
+<td>Only the very best: full houses or quads with a low card</td>
+</tr>
+<tr>
+<td>Hijack</td>
+<td>~32%</td>
+<td>All pat Js and better</td>
+<td>Ts: premium, smooth (bottom XT743), medium with a blocker. All 9s except 9876. All 7 and 8 draws without an open-ender. The very best two-card draws, 7322J and 76227, mostly in position (they rarely improve to a strong hand, especially OOP)</td>
+<td>Full houses, quads with a low card, two pair with a low kicker</td>
+</tr>
+<tr>
+<td>Cutoff</td>
+<td>~39%</td>
+<td>All pat Js and better</td>
+<td>All Ts except T987. All 9s, 8s and 7s, including open-enders. Two-card draws: the strongest without blockers, weak ones with 1-2 blockers</td>
+<td>More, but still all five cards 9 or lower, especially vs tight and straightforward opponents</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>~50%</td>
+<td>Option hands like QJ974 that can draw 1, 2 or pat depending on the action</td>
+<td>Some J draws with blockers; all Ts and better; two-card draws smooth without blockers or rough with blockers</td>
+<td>Snows and creative hands that can snow or draw two depending on the opponent; more pure snows</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Research:</strong> a 4-bettor out of position is usually pat and usually has you beat: fold rough Ts (T-9-x-x-x) to 4-bets. Bounties change the calling math against short shoves.</p>
+</blockquote>
+<h3>Small blind</h3>
+<ul>
+<li>SB<ul>
+<li>VPIP highly dependent on a few variables<ul>
+<li>Is limping allowed</li>
+<li>How tight or loose is my opponent</li>
+<li>How many handed<ul>
+<li>The more folded cards, the worse my removal</li>
+</ul>
+</li>
+<li>Generally look to VPIP between 58-70% of hands</li>
+</ul>
+</li>
+<li>Sizing can be player dependent<ul>
+<li>Smaller sizings vs more fit or fold players</li>
+</ul>
+</li>
+<li>Snowing will be a reasonable part of the game tree given how wide both ranges are</li>
+</ul>
+</li>
+</ul>
+<h3>Facing an open</h3>
+<ul>
+<li><strong>Facing an open IP</strong><ul>
+<li>HJ/CO (~18-22%)<ul>
+<li>Flats<ul>
+<li>Medium-strong D1s</li>
+<li>Few weak pats</li>
+<li>Few very strong pats</li>
+</ul>
+</li>
+<li>3bets<ul>
+<li>Strongest D1s</li>
+<li>Pat T8 &amp; better</li>
+<li>Weaker blocker-based D1s as bluffs<ul>
+<li>Ex. T7422</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>BTN (~25-30%)<ul>
+<li>Vs CO can flat some of the strongest D2s</li>
+<li>Flatting some strong pats is very good as squeezes are common from the blinds</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Facing an open OOP</strong><ul>
+<li>SB (~23-30% depending on open position)<ul>
+<li>Mix flats and 3bets<ul>
+<li>Rarely flat traps</li>
+</ul>
+</li>
+<li>3bets<ul>
+<li>3b or fold weak D1s<ul>
+<li>Ts</li>
+</ul>
+</li>
+<li>Strong D1s vs LP</li>
+<li>Most pat hands<ul>
+<li>Fold worst vs EP<ul>
+<li>Mostly nonconvertible Js</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Facing raise and a flat<ul>
+<li>Squeeze size can just be all in, especially with medium pats and strong draws</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>BB (40-45% vs EP, 55-65% vs LP, 75%+ vs SB sizing dependent)<ul>
+<li>Roughly ⅓ to ¼ of continues should be 3bets<ul>
+<li>More polar than SB</li>
+<li>3bet or flat weak pat hands<ul>
+<li>Don’t need to worry about squeezes, but face-up after draw</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Defend wider HU than multiway<ul>
+<li>Even strong D3s can be defended HU vs BTN/SB</li>
+</ul>
+</li>
+<li>40 bbs = Can consider shoving vs big open sizes, or vs a raise &amp; flat, or even vs BTN open</li>
+<li>30bbs &amp; less = Shoving vs an open should be a big part of strategy</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="postdraw">Postdraw</h2>
+<blockquote>
+<p><strong>Decided:</strong> keep a good T in position and sometimes a good J out of position (Ohel bets only 9s and the best Ts OOP).</p>
+<p><strong>Added:</strong> pairs don't bluff-catch, except low pairs, which always beat a snow: call a likely snow (Ohel). Mix in some check-raises with strong hands (Ohel).</p>
+</blockquote>
+<ul>
+<li>SRP 1/1<ul>
+<li>Be aware of positions<ul>
+<li>EP vs BB (big range discrepancy)<ul>
+<li>BB in theory should mostly check</li>
+<li>EP should check or bet big (even overbet)</li>
+</ul>
+</li>
+<li>BTN vs SB (small range discrepancy)<ul>
+<li>BTN has wide, uncapped range</li>
+<li>SB is more condensed<ul>
+<li>Can play some leads, mostly for medium sizings</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Beware thinking that cold call ranges are capped<ul>
+<li>Draws like 5432 &amp; 7543 often flat vs open</li>
+</ul>
+</li>
+<li>Value betting threshold higher IP<ul>
+<li>Usually good T &amp; better</li>
+</ul>
+</li>
+<li>Value betting threshold lower OOP because can use smaller sizes<ul>
+<li>Sometimes good J</li>
+</ul>
+</li>
+<li>Bluffs come mostly from pairs<ul>
+<li>Biggest pairs most likely to bluff</li>
+<li>Vs players who fold too much, also bluff with my worst missed draws: big pairs and straights</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>SRP 0/1<ul>
+<li>Pat player usually checks or bets small</li>
+<li>Facing check, D1 player checks back or bets big<ul>
+<li>Threshold of T or very weak 9 depending on position</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>SRP 1/0<ul>
+<li>D1 player can play some big leads if calling a tight range pre<ul>
+<li>Vs BTN = Any good T &amp; good J</li>
+<li>Vs UTG = Need T8 or better</li>
+<li>Bluffs come from small pairs</li>
+</ul>
+</li>
+<li>IP player will check and play some medium-large bets</li>
+</ul>
+</li>
+<li>SRP 2/1, 2/0, 1/2, 0/2<ul>
+<li>2/1 and 1/2 spots<ul>
+<li>Player drawing 2 will have a lot of marginal bluff catchers<ul>
+<li>Check OOP</li>
+</ul>
+</li>
+<li>Value threshold for D1 can be any J, occasionally even good Q</li>
+<li>D2 can value bet similarly wide facing check</li>
+</ul>
+</li>
+<li>2/0 spots<ul>
+<li>Player drawing 2 use medium-big size with:<ul>
+<li>Strong hands<ul>
+<li>Good T &amp; better</li>
+</ul>
+</li>
+<li>Premium bluff candidates<ul>
+<li>2 pair / trips</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Pat player vs D2<ul>
+<li>Be willing to value bet wide w loose image or vs sticky players to protect snowing range</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Vs opponents who bluff a lot after missing, show down more Q-, K- and A-high hands</li>
+<li>J-high is an average hand: get to showdown cheaply; folding it to a bettor who only bets strong hands is fine, but don't over-fold HU</li>
+<li>3bet pots<ul>
+<li>0/1 spots with OOP as the 3bettor<ul>
+<li>OOP often checks or bets tiny (to protect snows)</li>
+</ul>
+</li>
+<li>1/0 spot with IP as the 3bettor<ul>
+<li>OOP can play some leads for a large size<ul>
+<li>Have strong range if hit hand and IP has a lot of Ts and Js</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Player drawing makes the strongest and weakest hands so they are polarized</li>
+<li>1/1 spots<ul>
+<li>3-bettor usually has the strongest draw, but OOP usually plays some leads with or without initiative</li>
+</ul>
+</li>
+<li>0/0 spots with IP as the 3bettor<ul>
+<li>Have stronger range and so OOP should skew passive</li>
+</ul>
+</li>
+<li>0/0 spots with OOP as 3bettor<ul>
+<li>Trickier and so more likely to play passively</li>
+</ul>
+</li>
+<li>Use player tendencies as a tiebreaker</li>
+</ul>
+</li>
+</ul>
+    </article>
+  </div>
+  <p class="foot">Source: <a href="https://github.com/23aatrain/phenom-scouting/blob/main/notes/2-7-single-draw.md">notes/2-7-single-draw.md</a> on GitHub.</p>
+</div>
+</body>
+</html>

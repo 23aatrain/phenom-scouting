@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badugi notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="index.html">← All strategy notes</a></p>
+  <h1>Badugi</h1>
+  <p class="lead">My strategy notes (Limit draw). Green boxes are changes from the Dec 21, 2026 research review; gold boxes are research I looked at and chose not to adopt.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#general-strategic-goals">General strategic goals</a><a href="#pre-draw">Pre-draw</a><a href="#after-first-draw-flop">After first draw (flop)</a><a href="#after-second-draw-turn">After second draw (turn)</a><a href="#third-draw-and-showdown">Third draw and showdown</a><div class="games"><b>Other games</b><a href="2-7-triple-draw.html">2-7 Triple Draw</a><a href="badugi.html" aria-current="page">Badugi</a><a href="2-7-single-draw.html">2-7 Single Draw</a><a href="badeucy-badacey.html">Badeucy / Badacey</a><a href="stud-high.html">Stud High</a><a href="stud-8.html">Stud 8-or-Better</a><a href="razz.html">Razz and 2-7 Razz</a><a href="omaha.html">Omaha</a><a href="holdem.html">Hold&#x27;em</a></div></nav>
+    <article>
+<h2 id="general-strategic-goals">General strategic goals</h2>
+<ul>
+<li>Making a badugi is difficult so start with hands that can make strong 3 cards</li>
+<li><strong>Consider snowing with weak hands or weak draws</strong><ul>
+<li>Ex. A234 of same suit</li>
+</ul>
+</li>
+<li>A badugi made on a one-card draw is strongest, one made drawing two is weaker, and a dealt pat is much weaker</li>
+<li>Only ~5 outs to a badugi vs 12+ in triple draw, so much less breaking than in 2-7</li>
+<li>Vary my draw counts in the same spots so my hand is harder to read</li>
+<li><strong>Play tight in EP and wider on BTN</strong><ul>
+<li>Position is key</li>
+</ul>
+</li>
+<li><strong>Exploits</strong><ul>
+<li>Snow often with weak draws against players who believe me when I pat</li>
+<li>Be more willing to value bet 3 card hands on the end against stubborn players</li>
+</ul>
+</li>
+</ul>
+<h2 id="pre-draw">Pre-draw</h2>
+<ul>
+<li><strong>Basics</strong><ul>
+<li>Same approach as 2-7 triple draw<ul>
+<li>Never open limp</li>
+<li>If facing raise, can cold-call with some of my hands</li>
+<li>Drawing smooth (A low) is extremely important<ul>
+<li>Good 3 card hand will often win at showdown</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3>Opening ranges</h3>
+<p>r = rainbow. Ranges are cumulative from the seat before.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Seat</th>
+<th>Badugis</th>
+<th>Three-card draws</th>
+<th>Two-card draws</th>
+<th>Snows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lojack</td>
+<td>All J and better; Q9xx and K8xx (convertible)</td>
+<td>8-3-2r, 7-5-2r, 6-5-4r and better, slightly wider with pair blockers</td>
+<td>Never open</td>
+<td>Avoid pure snows</td>
+</tr>
+<tr>
+<td>Hijack</td>
+<td>All Q and better; K9xx (convertible)</td>
+<td>9-3-2r, 8-4-3r, 7-6-5r and better</td>
+<td>Some with excellent blockers: (A2)22</td>
+<td>Cleanest pure snows: A234 one suit</td>
+</tr>
+<tr>
+<td>Cutoff</td>
+<td>All badugis</td>
+<td>9-4-3r, 8-7-4r and better</td>
+<td>A2, A3, 23; A4 and 24 with good blockers</td>
+<td>More, e.g. 9865 one suit</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>All badugis</td>
+<td>9-6-5r, 8-7-6r and better</td>
+<td>A4, A5, 24, 25; 34 and 45 with good blockers</td>
+<td>More; snows can come from tweener/flex hands like (987)7</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="kept"><p><strong>Research, kept my ranges:</strong> Haney opens Q badugis from the CO; I keep them at the HJ. No source opens Q- or T-high three-card hands from any seat.</p>
+</blockquote>
+<h3>Facing action</h3>
+<blockquote>
+<p><strong>Decided:</strong> from the SB facing a raise, 3-bet or fold; flat only a rough 6 tri or A-4-7 vs an early open (Haney). Facing a 3-bet with a weak Q or K badugi, fold.</p>
+</blockquote>
+<ul>
+<li><strong>Facing a raise</strong><ul>
+<li>Play hands the same way based on how many cards I’m drawing<ul>
+<li>Two-card draw<ul>
+<li>Never 3-bet</li>
+<li>Generally fold all D2s except from BB</li>
+</ul>
+</li>
+<li>One-card draw<ul>
+<li>3-betting or cold call (from the SB: 3-bet or fold)<ul>
+<li>Keep pot small in loose and crazy games</li>
+<li>Play more aggressively in tighter games with more sophisticated players</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Pat badugi<ul>
+<li>Always 3-bet</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Blind defense: only the smoothest wheel-card draws; don't call with 4-3 or 4-2 two-card hands; the BB can add some two-card 5s</li>
+<li><strong>Facing three-bets or four-bets</strong><ul>
+<li>Cap a jack-or better badugi with three wheel cards</li>
+<li>Cap or call one-card draws</li>
+</ul>
+</li>
+</ul>
+<h2 id="after-first-draw-flop">After first draw (flop)</h2>
+<ul>
+<li><strong>Action</strong><ul>
+<li>Usually checks to player drawing the fewest cards who generally continues betting<ul>
+<li>Badugis always continue betting vs player(s) drawing, then face decisions if raised</li>
+<li>Folding flop is rare<ul>
+<li>Unimproved D2 vs pat hand in small pot</li>
+<li>Sometimes fold weak badugis vs aggression</li>
+</ul>
+</li>
+<li>Improve to a better 3-card<ul>
+<li>Call regardless of the strength</li>
+</ul>
+</li>
+<li>Improve to a badugi<ul>
+<li>Check-raise</li>
+<li>Facing a bet: raise an 8 badugi or better, call with 9, 10 and J, and with a Q or K call and break it when the 3 cards underneath are 6 or better</li>
+<li>Bottom of the check-raise range is around a good J or 10-8; a 9-4 is a big favorite over a pat hand</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Multiple players draw same number of card<ul>
+<li>Checks to the last aggressor who value bets if:<ul>
+<li>Improve to a badugi</li>
+<li>Draw is good enough to bet<ul>
+<li>3 card 7s/6s/(bad 5s) can check</li>
+</ul>
+</li>
+<li>Draw slots nicely as a semibluff<ul>
+<li>(9/8)+Combo of (3/2/A) barrel but continue drawing</li>
+</ul>
+</li>
+<li>Sometimes snow my worst 3-card combos if their raw equity is poor<ul>
+<li>I draw one with a bad 3 card and don’t improve and they draw 2</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Generally bet or XR when improve to a badugi</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Drawing decisions</strong><ul>
+<li>Never be drawing to an 8 or worse badugi</li>
+<li>Fold all unimprove two-card draws</li>
+<li>Generally keep drawing when improve to a weak badugi with a very strong draw</li>
+</ul>
+</li>
+<li><strong>Break or Pad Dealt Badugis?</strong><ul>
+<li>Don’t automatically keep all badugis, even when my opponent is drawing<ul>
+<li>Break Ks and Qs liberally, and sometimes Js, when drawing very smooth</li>
+<li>Generally pat all Ten badguis and better in all scenarios on first draw</li>
+<li>Break hands that are smooth underneath and bad on top (K-3-2-A) right away; K-4 badugis break, not close</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="after-second-draw-turn">After second draw (turn)</h2>
+<ul>
+<li><strong>Player who drew fewer cards generally continues the betting</strong><ul>
+<li>Exception can be weak D1s vs D2 if don’t improve</li>
+</ul>
+</li>
+<li>In 1/1 situations, with the betting initiative, strong D1s &amp; semibluffs continue betting</li>
+<li>Weak D1s can consider folding, or snowing, in small pots, even in 1-1 scenarios</li>
+<li><strong>D1s are often not getting the right price to draw vs pats hands</strong><ul>
+<li>Especially if pat hands drew to a badugi on flop or turn</li>
+</ul>
+</li>
+<li><strong>D2s should now always fold vs pat hands, and make judgment calls vs D1s</strong><ul>
+<li>Strong D2s can outperform weak D1s</li>
+</ul>
+</li>
+<li>Semibluff [(9/8)+Combo of (3/2/A)] barrel but continue drawing</li>
+<li><strong>Snowing</strong><ul>
+<li>Some players will auto-fold if I pat the second draw, bet both streets, and they do not improve</li>
+<li>Hand selection:<ul>
+<li>Worst of my three-card draws</li>
+<li>Increase frequency OOP</li>
+<li>Have won many previous hands</li>
+<li>Never snow with the stronger part of my range; snow weak draws that caught suited cards, more when I've seen cards that block their good hands</li>
+<li>When snowing, almost always bet the river</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="third-draw-and-showdown">Third draw and showdown</h2>
+<ul>
+<li><strong>When last draw went 0/1 or 1/0, the pat player can check their weakest badugis</strong><ul>
+<li>Against players that never pay off unless they make a badugi<ul>
+<li>Check K/Q/J/worst Ts</li>
+</ul>
+</li>
+<li>Against stickier / non-believing players<ul>
+<li>Value bet all badugis</li>
+</ul>
+</li>
+<li>Against general population<ul>
+<li>Check K/Q badugis</li>
+<li>Js mix</li>
+<li>Value bet Ts or better</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>In 1/1 spots</strong><ul>
+<li>Anyone improving to a badugi should value bet</li>
+<li>Important to also value bet the strongest 3 card hands<ul>
+<li>Sometimes as thin as strong 5s</li>
+</ul>
+</li>
+<li>Semibluffs [(9/8)+Combo of (3/2/A)] should continue to bet the end and target 3-card 5/6/7s to fold</li>
+<li>Once multiple bets go in, ranges start to converge quickly<ul>
+<li>3 cards and weak badugis very rarely raise</li>
+<li>8s/7s and better (bet &amp; 3bet)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>If someone pats preflop &amp; checks the end, value bet threshold is usually medium J</li>
+<li>Never be drawing two cards</li>
+<li><strong>Many opponents will play the river-face up and be totally straightforward</strong><ul>
+<li>Missed draws = check-fold</li>
+<li>If donk lead, many players will assume I have a made hand and fold</li>
+</ul>
+</li>
+<li><strong>Bluffs</strong><ul>
+<li>Multi-way<ul>
+<li>Often can lead river as a bluff into two opponents if everyone is drawing</li>
+</ul>
+</li>
+<li>Heads-up<ul>
+<li>Donk-bet or bet when checked-to after not having betting lead against opponent who plays river face up</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+    </article>
+  </div>
+  <p class="foot">Source: <a href="https://github.com/23aatrain/phenom-scouting/blob/main/notes/badugi.md">notes/badugi.md</a> on GitHub.</p>
+</div>
+</body>
+</html>

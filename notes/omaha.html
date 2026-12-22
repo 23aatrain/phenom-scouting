@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omaha notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="index.html">← All strategy notes</a></p>
+  <h1>Omaha</h1>
+  <p class="lead">My strategy notes (O8 · PLO · Big O). Green boxes are changes from the Dec 21, 2026 research review; gold boxes are research I looked at and chose not to adopt.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#preflop">Preflop</a><a href="#postflop">Postflop</a><a href="#turn">Turn</a><a href="#river">River</a><a href="#plo-new-from-research">PLO (new, from research)</a><a href="#plo5-and-plo6-new-from-research">PLO5 and PLO6 (new, from research)</a><a href="#big-o-new-from-research">Big O (new, from research)</a><div class="games"><b>Other games</b><a href="2-7-triple-draw.html">2-7 Triple Draw</a><a href="badugi.html">Badugi</a><a href="2-7-single-draw.html">2-7 Single Draw</a><a href="badeucy-badacey.html">Badeucy / Badacey</a><a href="stud-high.html">Stud High</a><a href="stud-8.html">Stud 8-or-Better</a><a href="razz.html">Razz and 2-7 Razz</a><a href="omaha.html" aria-current="page">Omaha</a><a href="holdem.html">Hold&#x27;em</a></div></nav>
+    <article>
+<h2 id="preflop">Preflop</h2>
+<ul>
+<li><strong>Avoid limping</strong><ul>
+<li>Exceptions: Strong one way hands</li>
+</ul>
+</li>
+<li>Scooping is where the profit is: build the pot with hands that can scoop, keep it small with one-way hands</li>
+<li>Bare A2 with no high backup is a quartering trap; want A2 with high value (AA2x, A2KK)</li>
+<li>A backup low card protects vs counterfeit: A23 is stronger than A2x</li>
+<li>A3/A4 and 23/24/35 lows are often dominated multiway; A3/A4 need high backup (paired ace, suits, broadways)</li>
+<li>Short-handed or in steal spots, A5, suited aces and broadways become playable</li>
+</ul>
+<h3>Opening ranges</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Seat</th>
+<th>Open</th>
+<th>Hands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lojack</td>
+<td>~23%</td>
+<td>All AA and A2; most A3-A5; only the best high hands; all KK:$W$W; QQ43:ss, KQ32:ds, 5432:ss</td>
+</tr>
+<tr>
+<td>Hijack</td>
+<td>~28%</td>
+<td>Adds more high hands (single-suited high double pairs) and some single-suited low-only hands (7532)</td>
+</tr>
+<tr>
+<td>Cutoff</td>
+<td>~33%</td>
+<td>Nearly all A3-A5; premium single-suited hands without an ace (KQ32); a decent amount of A6; raggedy single-suited hands (7632:xx)</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>~40%</td>
+<td>All A3-A5; most A6xx and A7xx; JT43:xx and similar reasonable high/low hands. Premium PLO rundowns like QJT9:xxyy still fold</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Blinds and facing an open</h3>
+<ul>
+<li>SB (~70%)<ul>
+<li>Mostly 3b vs an open<ul>
+<li>Except for one way hands</li>
+<li>Knocking out BB is worth a lot</li>
+<li>~30% of hands vs EP</li>
+<li>~40% of hands vs LP</li>
+</ul>
+</li>
+<li>Facing a raise and 3bet, still play about 24% of hands<ul>
+<li>High only hands go up in value</li>
+<li>Marginal two-way hands go down</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>BB<ul>
+<li>Defend super wide vs 1 raise (~90%+)<ul>
+<li>BBBL does the most folding</li>
+</ul>
+</li>
+<li>40-45% vs raise and 3b<ul>
+<li>Connected high hands go up in value</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Facing an open<ul>
+<li>Beware of small pairs in our hand</li>
+<li>Usually 3bet (knock out blinds)<ul>
+<li>Except if have a one-way hand</li>
+</ul>
+</li>
+<li>Beware of pot odds trap from BB</li>
+</ul>
+</li>
+</ul>
+<h2 id="postflop">Postflop</h2>
+<ul>
+<li>LLH &amp; LLL boards favor PFR<ul>
+<li>Low is the dominant half</li>
+<li>Usually c-bet range HU<ul>
+<li>Low downside to getting raised in limit</li>
+</ul>
+</li>
+<li>Call heavy strat IP</li>
+<li>Rarely slowplay OOP</li>
+</ul>
+</li>
+<li>HHL boards get a fair amount of leads from blinds</li>
+<li>Be careful with a bare overpair on low boards multiway: someone often has a straight plus the nut low</li>
+<li>Ask on every street: can I win high, can I win low?</li>
+</ul>
+<h2 id="turn">Turn</h2>
+<ul>
+<li>Value bet thin</li>
+<li>Avoid pure bluffing<ul>
+<li>Especially with low possible</li>
+</ul>
+</li>
+<li>Continue aggressively when likely ahead for either half</li>
+<li>Exercise caution with medium strength 2 way hands multiway</li>
+<li>Recognize when counterfeit</li>
+<li>Counterfeited with no backup low: save my chips</li>
+<li>Usually bet and raise with the made nut low<ul>
+<li>Consider previous actions</li>
+</ul>
+</li>
+</ul>
+<h2 id="river">River</h2>
+<ul>
+<li>Avoid pure bluffing on boards that contain a low</li>
+<li>Be stubborn<ul>
+<li>Pot odds are good</li>
+<li>Rarely fold if have a chance at either half HU</li>
+</ul>
+</li>
+<li>Value bet wide facing a check, especially when low draws brick</li>
+<li>Be positionally aware to maximize value</li>
+<li>Bet when I can scoop, check when I can only split, fold when I'm getting quartered</li>
+<li>Nut low with a weak high: check-call; don't bluff into 3+ players</li>
+<li>Multiway, don't build the pot with only the nut low and no high</li>
+</ul>
+<h2 id="plo-new-from-research">PLO (new, from research)</h2>
+<ul>
+<li>At 15-50 bb, any 3-bet or 4-bet pot is effectively all-in: decide preflop whether you're playing for stacks</li>
+<li>A limp-reraise or min-4-bet at these depths is mostly aces. Only reraise with hands that do well all-in vs AAxx (rainbow K-Q-8-5 has about 30-32%; K-Q-J-T double-suited about 42%)</li>
+<li>Reraise aces when 30% or more of your stack goes in preflop; otherwise just call</li>
+<li>Rainbow hands are rare opens; avoid cards below a 5; never open-limp, even blind vs blind</li>
+<li>3-bets favour high cards, pairs and broadway connectivity; 4-bet bluffs want an ace blocker, not a king</li>
+<li>SB vs the button: 3-bet or fold, about 15-20%. BB defends about 40-50% vs the button and 30-38% vs the CO</li>
+</ul>
+<h2 id="plo5-and-plo6-new-from-research">PLO5 and PLO6 (new, from research)</h2>
+<ul>
+<li>Winning hands are much stronger: play tighter than you think</li>
+<li>Five coordinated cards, ideally double-suited, beat four good cards plus a dangler. Pairs below JJ lose value; a nut suit is worth about a high pair</li>
+<li>Unsuited AAxxxx ranks top 4.5% in PLO4, 26.6% in PLO5, 52% in PLO6</li>
+<li>PLO6 edges come from nut flushes and nut straights: cut non-nut draws and unsuited aces</li>
+</ul>
+<h2 id="big-o-new-from-research">Big O (new, from research)</h2>
+<ul>
+<li>Target A-2 with low support, ideally with suited high cards. Suited aces are the most profitable hands</li>
+<li>Bare nut low gets quartered most often: play it small and late</li>
+<li>Hands mediocre both ways (A-4-9-7-J) are weak. A paired deuce on board means you need a third low card</li>
+<li>In split-pot games, if you're thinking about a hero call, you probably shouldn't</li>
+</ul>
+    </article>
+  </div>
+  <p class="foot">Source: <a href="https://github.com/23aatrain/phenom-scouting/blob/main/notes/omaha.md">notes/omaha.md</a> on GitHub.</p>
+</div>
+</body>
+</html>

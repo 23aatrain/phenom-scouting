@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold&#x27;em notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="index.html">← All strategy notes</a></p>
+  <h1>Hold&#x27;em</h1>
+  <p class="lead">My strategy notes (Limit · NL). Green boxes are changes from the Dec 21, 2026 research review; gold boxes are research I looked at and chose not to adopt.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#preflop">Preflop</a><a href="#flop">Flop</a><a href="#turn">Turn</a><a href="#river">River</a><a href="#mutliway-pots">Mutliway pots</a><a href="#nl-hold-em-rivers-new-from-research">NL Hold&#x27;em rivers (new, from research)</a><div class="games"><b>Other games</b><a href="2-7-triple-draw.html">2-7 Triple Draw</a><a href="badugi.html">Badugi</a><a href="2-7-single-draw.html">2-7 Single Draw</a><a href="badeucy-badacey.html">Badeucy / Badacey</a><a href="stud-high.html">Stud High</a><a href="stud-8.html">Stud 8-or-Better</a><a href="razz.html">Razz and 2-7 Razz</a><a href="omaha.html">Omaha</a><a href="holdem.html" aria-current="page">Hold&#x27;em</a></div></nav>
+    <article>
+<h2 id="preflop">Preflop</h2>
+<ul>
+<li>Suited connectors slightly worse</li>
+<li>Offsuit broadways slightly better</li>
+<li>Can VPIP much wider vs raise/3b from the blinds than in NL</li>
+<li>Mostly 3b or fold vs an open IP or from SB</li>
+</ul>
+<h2 id="flop">Flop</h2>
+<ul>
+<li><strong>SRP IP vs BB (Similar tendencies to NLH)</strong><ul>
+<li>BB checks range on most textures<ul>
+<li>Exceptions are connected low-medium boards</li>
+</ul>
+</li>
+<li>IP c-bets high frequency on dry boards</li>
+<li>BTN needs to be more careful than LJ/HJ</li>
+<li>High frequency check backs are pocket pair directly below highest card</li>
+<li>OOP plays a lot of raises compared to NL<ul>
+<li>Almost no b3b</li>
+<li>Mostly value and protection raises, not too many free-card raises</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Check-raise to break draws' pot odds: cutting a drawer's price from ~11:1 to ~6:1 makes a gutshot call a mistake; check strong one-pair hands to a likely bettor to raise out overcards</li>
+<li>Free-card raise: works IP when a re-raise is unlikely and the raise won't fold out other callers; backfires HU vs top pair and multiway when it isolates me vs the best hand</li>
+<li><strong>3bet pots</strong><ul>
+<li>3bettor gets very high c-bet frequency across dry or A/K high textures</li>
+<li>Middling/connected textures require more nuance</li>
+<li>Folding frequency is very low on many flops</li>
+<li>3bet/cbet comes from OOP<ul>
+<li>Dry board<ul>
+<li>IP rarely raises</li>
+</ul>
+</li>
+<li>Board is wet and turns bring more texture changes<ul>
+<li>IP plays more raises</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>3bet/cbet comes from IP<ul>
+<li>OOP plays higher frequency of raises</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="turn">Turn</h2>
+<ul>
+<li>High double barrel frequency</li>
+<li><strong>IP delays raise on flop</strong><ul>
+<li>SRP after XR flop</li>
+<li>OOP 3b pre and c-bet</li>
+</ul>
+</li>
+<li>Highest fold frequency postflop street</li>
+<li>OOP rarely leads after XC on dry boards, but can lead when texture shifts</li>
+<li>Take the free card I raised for: check behind if I miss, unless HU with showdown value</li>
+<li>Fold one pair to a turn raise in a small pot</li>
+<li>First to act with a made hand, bet rather than hope for a check-raise</li>
+</ul>
+<h2 id="river">River</h2>
+<ul>
+<li>Value bet thin</li>
+<li><strong>Call down wide</strong><ul>
+<li>Ace high often calls</li>
+</ul>
+</li>
+<li>Missed draws often have bad bluffing characteristics by river</li>
+<li>Consider pot odds and MDF</li>
+<li>Consider range vs range equity</li>
+<li>When in doubt, defer to player reads with close bluff-catchers</li>
+</ul>
+<h2 id="mutliway-pots">Mutliway pots</h2>
+<ul>
+<li>C-bet frequencies go down as the opener</li>
+<li>C-bet by number of callers: 1 caller nearly always; 2 callers when I hit and most misses; 3+ callers only when I hit</li>
+<li>Raising to get a 3rd player out is common</li>
+<li>Difficult to float flow with just backdoors as the sandwiched player</li>
+<li>Value betting thresholds across 3 streets go up</li>
+<li>Be cautious opening the action on turn last to act 3+ ways with thin value</li>
+</ul>
+<h2 id="nl-hold-em-rivers-new-from-research">NL Hold'em rivers (new, from research)</h2>
+<ul>
+<li>Don't bluff players who go to showdown: vs WTSD 28%+ don't bluff; vs 22% or less, bluff a lot</li>
+<li>A passive player's river bet is value. Fold bluff-catchers like ace-high to their leads</li>
+<li>Most pools under-bluff the river, so over-folding wins. Call only tiny stabs into checked-down pots</li>
+</ul>
+    </article>
+  </div>
+  <p class="foot">Source: <a href="https://github.com/23aatrain/phenom-scouting/blob/main/notes/holdem.md">notes/holdem.md</a> on GitHub.</p>
+</div>
+</body>
+</html>

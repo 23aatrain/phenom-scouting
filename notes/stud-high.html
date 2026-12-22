@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stud High notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="index.html">← All strategy notes</a></p>
+  <h1>Stud High</h1>
+  <p class="lead">My strategy notes (Stud). Green boxes are changes from the Dec 21, 2026 research review; gold boxes are research I looked at and chose not to adopt.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#general-concepts">General concepts</a><a href="#third-street-1st-major-decision-street">Third street (1st major decision street)</a><a href="#fourth-street">Fourth street</a><a href="#fifth-street-2nd-major-decision-street">Fifth street (2nd major decision street)</a><a href="#sixth-street">Sixth street</a><a href="#seventh-street">Seventh street</a><a href="#6th-7th">6th/7th</a><div class="games"><b>Other games</b><a href="2-7-triple-draw.html">2-7 Triple Draw</a><a href="badugi.html">Badugi</a><a href="2-7-single-draw.html">2-7 Single Draw</a><a href="badeucy-badacey.html">Badeucy / Badacey</a><a href="stud-high.html" aria-current="page">Stud High</a><a href="stud-8.html">Stud 8-or-Better</a><a href="razz.html">Razz and 2-7 Razz</a><a href="omaha.html">Omaha</a><a href="holdem.html">Hold&#x27;em</a></div></nav>
+    <article>
+<h2 id="general-concepts">General concepts</h2>
+<ul>
+<li>Important to track dead cards</li>
+<li>Big pairs are powerhouse starting hands</li>
+<li>Denying equity is critical</li>
+<li>Drawing hands play well multiway and may take passive actions early</li>
+<li>3rd, 5th, and 7th are considered the decision streets</li>
+<li>Equities can shift substantially street to street</li>
+<li>Initiative less relevant than in other games</li>
+</ul>
+<h2 id="third-street-1st-major-decision-street">Third street (1st major decision street)</h2>
+<ul>
+<li>Ante size and opponents up-cards effect how tight/loose one should play</li>
+<li>The worse my opponent is, the more straightfowardly I should play</li>
+<li>Before every call, scan opponents' up-cards for my cards; fold a pair once two of its remaining cards are visible</li>
+<li>Play three-flushes only with two or fewer of my suit showing, and three-straights only if connected and live</li>
+<li>Small pairs: fold unless both remaining cards of that rank are live and the antes are large; medium pairs need a high, live kicker</li>
+<li>Rolled-up trips are always playable</li>
+<li>Respect raises from A/K doors; a big buried pair under a scary door card gets stronger</li>
+<li><strong>First-in</strong><ul>
+<li>Need to play very tight even with large ante<ul>
+<li>AA/KK/QQ or better</li>
+<li>Split pairs with a kicker that is bigger than the rest of the up-cards</li>
+<li>Straight+Flush combo draw</li>
+<li>Straight or Flush draws with 3 high cards</li>
+</ul>
+</li>
+<li>Can limp range with 3+ overcards showing</li>
+</ul>
+</li>
+<li><strong>Middle position (3-4 opponents remaining)</strong><ul>
+<li>Opening<ul>
+<li>Add any pairs</li>
+</ul>
+</li>
+<li>Facing a raise<ul>
+<li>Always 2-bet with hands that would open as first-in or if I have a higher door card<ul>
+<li>Greatest value comes from the combination of steal equity from players who call behind, mixed with being able to balance the good hands with decent</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Late position</strong><ul>
+<li>Opening<ul>
+<li>Add 3 broadways, 3 straights (no gap), disconnected high cards, semi connected medium-high cards</li>
+</ul>
+</li>
+<li>Steal close to 100% vs tight players<ul>
+<li>Door pair blockers valuable vs tight players</li>
+<li>Actual equity needed vs looser players</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Bring-in</strong><ul>
+<li>Want an uncapped range<ul>
+<li>Never bring-in for a complete bet</li>
+<li>Play hands the same way regardless of holding</li>
+</ul>
+</li>
+<li>Facing EP opener<ul>
+<li>Always just call if continuing</li>
+<li>Defend all pairs</li>
+</ul>
+</li>
+<li>Facing opener and one call<ul>
+<li>Continue with almost any connected holding card and any pair<ul>
+<li>With large ante can expand to any hand with a high card</li>
+</ul>
+</li>
+<li>Always just call</li>
+</ul>
+</li>
+<li>Facing opener and a re-raise<ul>
+<li>Cap if believe I have best hand</li>
+<li>Only flat with straight+flush type hands</li>
+</ul>
+</li>
+<li>Facing a late position raiser/stealer<ul>
+<li>Re-raise about 50% of hands</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="fourth-street">Fourth street</h2>
+<blockquote>
+<p><strong>Decided:</strong> with an unimproved small pair, fold to any 4th-street bet you credit as strength.</p>
+</blockquote>
+<ul>
+<li>Unless one player has paired their door-card, nobody is folding (except an unimproved small pair facing a strong bet)</li>
+<li>Traps can continue to trap and look to raise 5th</li>
+<li>Bet if my board looks scary</li>
+<li>Fold before 5th if I'm not willing to call a double-size bet there; don't pay small bets on 3rd and 4th only to fold when the bets double</li>
+<li>An open pair on 4th allows the double-size bet</li>
+<li><strong>Consider goals multiway</strong><ul>
+<li>Flush/straight draws enjoy staying multiway</li>
+<li>Big pairs look to thin the field<ul>
+<li>Flush draws become favorites over big pairs</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="fifth-street-2nd-major-decision-street">Fifth street (2nd major decision street)</h2>
+<ul>
+<li><strong>Basics</strong><ul>
+<li>Think ahead<ul>
+<li>Usually forced to continue 6th if call 5th</li>
+</ul>
+</li>
+<li>Strong draws can still be equity favorites, especially multiway</li>
+<li>Most one pair hands continue vs non threatening boards</li>
+<li>Weakest one par hands may start folding with:<ul>
+<li>Worse pot odds (smaller pot)</li>
+<li>Bad/duplicated side cards</li>
+<li>Opponent’s board looking scary</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Math</strong><ul>
+<li>Typical price in HU SRP will be ~3.5/1<ul>
+<li>Varies based on antes</li>
+</ul>
+</li>
+<li>Need 22.2% direct equity to call and 35.3% to call down blindly</li>
+<li>Actual equity needed is about 31-32%</li>
+</ul>
+</li>
+</ul>
+<h2 id="sixth-street">Sixth street</h2>
+<ul>
+<li>Similar to fifth street</li>
+<li>Unless my opponent has improved drastically, I will continue to seventh street</li>
+<li>Read boards: three suited up-cards suggest a flush, a paired door card suggests trips or a full house</li>
+<li>Believe threatening boards that bet into me unless I'm strong</li>
+</ul>
+<h2 id="seventh-street">Seventh street</h2>
+<ul>
+<li><strong>Often instances where I will have very little choice and basically be forced to call</strong><ul>
+<li>Anytime I improve my hand</li>
+<li>Facing one bet into a pot of 10+ bets, a call only needs to win under 10% of the time</li>
+<li>When unimproved<ul>
+<li>(Probability opp. has a worse starting hand) x (Probability opp. bet every street totally unimproved) x (Probability opp. will miss the river)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="6th-7th">6th/7th</h2>
+<ul>
+<li><strong>Consider opponent type when deciding wheter to value bet or check</strong><ul>
+<li>Wide vs loose passive players (inc 1 strong pair)<ul>
+<li>Can go for some check raises</li>
+</ul>
+</li>
+<li>Check all one pair vs fold-happy players</li>
+</ul>
+</li>
+<li>Important to value bet in big pots on 7th</li>
+<li>Bluff sparingly on 7th, only when my up-cards tell a strong story (four-flush, scary pair)</li>
+</ul>
+    </article>
+  </div>
+  <p class="foot">Source: <a href="https://github.com/23aatrain/phenom-scouting/blob/main/notes/stud-high.md">notes/stud-high.md</a> on GitHub.</p>
+</div>
+</body>
+</html>

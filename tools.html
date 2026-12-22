@@ -31,6 +31,11 @@ h2{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 6px}
 .lab .go{display:inline-block;margin-top:10px;font-weight:600;color:var(--felt)}
 .games{font-size:13px;color:var(--felt);font-weight:600;margin-bottom:4px}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
+.notes{margin-top:36px}
+.notes .sec{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+.notes .lead a{color:var(--felt);font-weight:600}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ngrid .lab{padding:14px 16px}.ngrid h2{font-size:17px;margin:0}
 #calc{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 #calc #mxq{position:static;width:auto;box-shadow:none;border:0;padding-top:0;background:transparent}
 #calc #mxq header .x{display:none}
@@ -49,7 +54,7 @@ h2{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 6px}
     <a href="tools.html" class="tab" aria-current="page">Study tools</a>
   </nav>
   <h1>Study tools for mixed games</h1>
-  <p class="lead">An equity calculator for draw and stud games, plus trainers that deal full hands and grade every decision. The calculator runs here in your browser; the trainers open on Claude.</p>
+  <p class="lead">An equity calculator for draw and stud games, plus trainers that deal full hands and grade every decision. The calculator runs here in your browser; the trainers open on Claude. Strategy notes for every game are below.</p>
   <div class="cols">
     <section id="calc" aria-label="Equity calculator"></section>
     <div class="labs">
@@ -65,6 +70,21 @@ h2{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 6px}
       <p class="note">The calculator gives showdown equity if nobody folds. Draw games play future draws with simple pat and keep rules you can set per player.</p>
     </div>
   </div>
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h" class="sec">Strategy notes</h2>
+    <p class="lead">Opening ranges, play after each draw or street, and exploits for every game in the rotation. <a href="notes/index.html">All notes and the Dec 21 decisions →</a></p>
+    <div class="ngrid">
+      <a class="lab" href="notes/2-7-triple-draw.html"><div class="games">Limit draw</div><h2>2-7 Triple Draw</h2></a>
+      <a class="lab" href="notes/badugi.html"><div class="games">Limit draw</div><h2>Badugi</h2></a>
+      <a class="lab" href="notes/2-7-single-draw.html"><div class="games">No-limit draw</div><h2>2-7 Single Draw</h2></a>
+      <a class="lab" href="notes/badeucy-badacey.html"><div class="games">Limit draw</div><h2>Badeucy / Badacey</h2></a>
+      <a class="lab" href="notes/stud-high.html"><div class="games">Stud</div><h2>Stud High</h2></a>
+      <a class="lab" href="notes/stud-8.html"><div class="games">Stud</div><h2>Stud 8-or-Better</h2></a>
+      <a class="lab" href="notes/razz.html"><div class="games">Stud</div><h2>Razz and 2-7 Razz</h2></a>
+      <a class="lab" href="notes/omaha.html"><div class="games">O8 · PLO · Big O</div><h2>Omaha</h2></a>
+      <a class="lab" href="notes/holdem.html"><div class="games">Limit · NL</div><h2>Hold'em</h2></a>
+    </div>
+  </section>
 </div>
 <script src="mixeq-panel.js"></script>
 <script>

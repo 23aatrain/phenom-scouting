@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-7 Triple Draw notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="index.html">← All strategy notes</a></p>
+  <h1>2-7 Triple Draw</h1>
+  <p class="lead">My strategy notes (Limit draw). Green boxes are changes from the Dec 21, 2026 research review; gold boxes are research I looked at and chose not to adopt.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pre-draw-strategy">Pre-draw strategy</a><a href="#first-draw-flop">First draw (flop)</a><a href="#second-draw-turn">Second draw (turn)</a><a href="#third-draw-and-showdown">Third draw and showdown</a><div class="games"><b>Other games</b><a href="2-7-triple-draw.html" aria-current="page">2-7 Triple Draw</a><a href="badugi.html">Badugi</a><a href="2-7-single-draw.html">2-7 Single Draw</a><a href="badeucy-badacey.html">Badeucy / Badacey</a><a href="stud-high.html">Stud High</a><a href="stud-8.html">Stud 8-or-Better</a><a href="razz.html">Razz and 2-7 Razz</a><a href="omaha.html">Omaha</a><a href="holdem.html">Hold&#x27;em</a></div></nav>
+    <article>
+<h2 id="pre-draw-strategy">Pre-draw strategy</h2>
+<ul>
+<li><strong>General ideas</strong><ul>
+<li>Most hands will be showdown-bound and absolute hand strength is important</li>
+<li>Want to play all of my lines for each set of hands the same<ul>
+<li>Have more information in draw because it is a partial information game so want to give off as little info as possible</li>
+</ul>
+</li>
+<li>Value-weighted pre-draw strategy and the possibility of turning hand into a bluff occurs at a later stage</li>
+<li>Most important card is the 2 because it allows you to draw smooth<ul>
+<li>Can’t make a 7-low or 8-low without a 2</li>
+<li>Likely still ahead when both improve if drawing smooth and opponent is not</li>
+</ul>
+</li>
+<li>Without a 2, the next-best draws are 8-high or 3-high, or two cards between 8 and 3, and even those may not be playable</li>
+<li>Always open raise and never limp<ul>
+<li>Do not want to let my opponent draw cheaply as they will not be making a mistake playing a speculative holding for only one bet</li>
+<li>Position is very important</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3>Opening ranges</h3>
+<p>p = wheel-card pair blocker, w = wheel card. Ranges are cumulative from the seat before.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Seat</th>
+<th>Open</th>
+<th>Pat</th>
+<th>One-card draws</th>
+<th>Two-card draws</th>
+<th>Three-card draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lojack</td>
+<td>~21%</td>
+<td>9(6/5), 8, 7</td>
+<td>87(w/w), 86(w/w), any 7 except 7654</td>
+<td>8(4/3)2(p), 762(p), 7(5/4/3)2, (5/4)32, 632(p), 862(pp). Don't open without a 2</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Hijack</td>
+<td>~25%</td>
+<td>9(7/6/5), 8, 7</td>
+<td>8764(p), 87(w/w), 86(w/w), any 7 except 7654</td>
+<td>872(pp), 862(p), 8(5/4/3)2, 7(x)2, 6(x)2, (w/w/w)(pp)</td>
+<td>222(3/4/5/7), often snow at some point</td>
+</tr>
+<tr>
+<td>Cutoff</td>
+<td>~32%</td>
+<td>Any 9, 8, 7</td>
+<td>All 8 draws except 8765; 76(w/w) except 7654</td>
+<td>8(7/6)4(pp), 854(p), 8(x)3(p), 8(x)2, 762(p), 754(pp), 7(5/4)3, 7(5/4/3)2, 6(5/4)3(pp), 6(x)2, (w/w/w)(pp)</td>
+<td>(8/7/6)2(ppp), 43(ppp), (w)2(pp)</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>~41%</td>
+<td>T (many will draw), 9, 8, 7</td>
+<td>9652, 964(3/2), 9543, all 8 draws, 8765(p), 76(w/w)</td>
+<td>8(7/6)4(pp), 854, 8(x)3, 8(x)2, 762(p), 754(p), 7(5/4)3, 7(5/4/3)2, 6(5/4)3(pp), 6(x)2, (w/w/w)(p)</td>
+<td>(8/6)2(pp), 72(p), 52(p), 43(pp), 42, 32</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pat hands from any seat:</strong></p>
+<ul>
+<li>Break pat 9s with a deuce draw underneath. Never open a pat 9 from UTG and stand pat with it.</li>
+<li>Break the 8 with a premium wheel draw underneath: 8-7-6-3-2 and 8-5-3-2 plus a 4 or 7. Do this especially when you get action. If you catch another 8, keep it.</li>
+<li>From the cutoff, stand pat with rough 9s that have nothing to draw to. Open them late as a steal and cap if 3-bet.</li>
+</ul>
+<blockquote class="kept"><p><strong>Research, kept my ranges:</strong> Haney opens tighter early (UTG 15.8%, HJ 20.7%, CO 30.1%, BTN 45.3%), opens pat 9s only from the CO and plays three-card draws only from the button. I kept my seat-by-seat ranges.</p>
+</blockquote>
+<h3>Blinds and facing action</h3>
+<blockquote>
+<p><strong>Decided:</strong> BB vs a button open: 3-bet the best one-card draws and call the rest. BB vs early opens and SB limping: kept my lines. SB vs an early open: Haney's line (below).</p>
+</blockquote>
+<ul>
+<li>Small blind (65%)<ul>
+<li>Opening<ul>
+<li>Same range as in cutoff<ul>
+<li>Out of position and slightly better chance big blind has a nice hand</li>
+</ul>
+</li>
+<li>Consider limping with (w)2 D3s<ul>
+<li>Especially against aggressive opponents</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Facing an open<ul>
+<li>EP opening ranges when facing one raise</li>
+<li>3b pats and smooth D1s; don't re-raise two-card deuce draws out of position; fold 3-4-6-7, 3-4-7-8 and worse (Haney)</li>
+<li>Flat hands that don’t push equity edge and play well multiway</li>
+</ul>
+</li>
+<li>Facing a raise and 3bet<ul>
+<li>Continue only with pat 8s, smooth D1s, premium D2s<ul>
+<li>86(x)2, (8/7)(w/w)2, 76(x)2, 7(x)2</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Facing a limp<ul>
+<li>2-7 never folds for half a bet; 2-8 is close</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Big blind<ul>
+<li>Button opening ranges when closing the action for one bet</li>
+<li>Be sticky vs SB open (some D4)</li>
+<li>Vs a button open: 3-bet the best one-card draws, call the rest</li>
+<li>Facing a raise and 3bet<ul>
+<li>Defend slightly wider than SB<ul>
+<li>86(x)2, (8/7)(w/w)2, 76(x)2, 7(x)2, (w/w)2</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Playing IP vs an open</strong><ul>
+<li>VPIP IP slightly tighter than opener’s range</li>
+<li>Mix flats &amp; 3bets vs LJ/HJ; mostly 3b BTN vs CO<ul>
+<li>One-card draw or a pat hand<ul>
+<li>Rough pat 9s go down in value vs EP</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Consider flat-calling some strong hands on the button when either or both blinds are weak players</li>
+</ul>
+</li>
+<li><strong>IP vs a limp</strong><ul>
+<li>Over-limp with two-card hands you'd defend from the BB (2-3, 2-4, 2-5, 2-7) or rough three-card hands like 4-5-7</li>
+<li>Fold to action unless you catch a deuce or three right away.</li>
+</ul>
+</li>
+<li><strong>Facing a cold 3-bet</strong><ul>
+<li>Call two-card draws when I deem them playable<ul>
+<li>7(5/4/3)2, (5/4)(x)2</li>
+</ul>
+</li>
+<li>With a one-card draw, take same action every time: cap or call<ul>
+<li>Fold bad one-card 8-draws</li>
+</ul>
+</li>
+<li>Cap or fold pat hands<ul>
+<li>Fold a pat 9</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Facing a cap</strong><ul>
+<li>Good pat 8s or better</li>
+<li>One-card wheel draws</li>
+<li>Premium two-card draws<ul>
+<li>7(4/3)2</li>
+<li>(5/4)32</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Opener facing a 3-bet</strong><ul>
+<li>Cap all one-card draws</li>
+</ul>
+</li>
+</ul>
+<h2 id="first-draw-flop">First draw (flop)</h2>
+<ul>
+<li><strong>Basics</strong><ul>
+<li>Player who is drawing the fewest cards has the betting lead</li>
+<li>Almost never fold<ul>
+<li>Except in 3/2 spots</li>
+</ul>
+</li>
+<li>Pat when I improve to a 9 low w/o premium break option</li>
+<li>Target after the first draw: 8-high or better (ideally 8-6 or better), drawing at most two, especially multiway</li>
+<li>Use my worst draws with the most blockers to begin snowing (mix xr &amp; lead OOP)<ul>
+<li>Ex. 75544 BB vs BTN after 2/2 (but not 73322)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Which card to break</strong><ul>
+<li>From 3-4-5-7-8, drop the 7, not the 8. Keeping the 7 leaves a gutshot straight draw</li>
+<li>From 8-7-6-3-2, drop only the 8. Never drop the 8 and the 6 together to draw at 7-3-2</li>
+<li>Treat 4-5-6-8 as a 4-5-8 three-card hand. Fold it from the HJ</li>
+<li>Treat 3-4-5-6 as 3-4-5. Never draw to an open-ender</li>
+<li>With 2-3-7-8, draw one heads-up. In multiway pots or vs a 3-bet, consider drawing two to 2-3-7. (Ep 3, 8)</li>
+</ul>
+</li>
+<li><strong>Open pre-draw and are called by one or more players, or from the blinds</strong><ul>
+<li>Opponents draw the same number of cards as I do<ul>
+<li>Bet if I improve<ul>
+<li>If improved to a pat and get raised, 3-bet</li>
+</ul>
+</li>
+<li>Check<ul>
+<li>Don’t improve</li>
+<li>Mix in check raises OOP<ul>
+<li>Ex. In 2/2 spot can mix xr strongest pats w/o pair blockers</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Do not 3-bet if still drawing</li>
+</ul>
+</li>
+<li>Draw fewer cards than my opponents<ul>
+<li>Automatically bet</li>
+</ul>
+</li>
+<li>Draw more cards than my opponents<ul>
+<li>Check entire range<ul>
+<li>Gives me virtual position and I get to see other players act before I do</li>
+<li>Gives away as little info as possible</li>
+</ul>
+</li>
+<li>If they bet:<ul>
+<li>Just call</li>
+<li>Raise with pat hands</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Open pre-draw and get three-bet</strong><ul>
+<li>Draw same number of cards as opponent<ul>
+<li>Bet if I improve my hand</li>
+<li>Check if I do not improve</li>
+</ul>
+</li>
+<li>Opponent draws fewer cards then me<ul>
+<li>Check entire range</li>
+<li>If they bet:<ul>
+<li>Just call</li>
+<li>Raise with pat hands</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>In position: I 3-bet an opener or cap against a 3-better</strong><ul>
+<li>My opponent and I draw the same number of cards<ul>
+<li>If they check<ul>
+<li>Check if I don’t improve</li>
+<li>Bet if I improve</li>
+</ul>
+</li>
+<li>If they lead into me<ul>
+<li>Call</li>
+<li>Raise if pat</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>I draw fewer cards than my opponent<ul>
+<li>Automatically bet</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Draw two cards from the big blind and the in-position player also draws two cards</strong><ul>
+<li>When I have paired some cards that would likely improve my opponent and my opponent checks back<ul>
+<li>Good opportunity to stand pat and represent that I have hit two good cards</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="second-draw-turn">Second draw (turn)</h2>
+<blockquote>
+<p><strong>Research:</strong> against a tight early-position pat hand you need a one-card draw to an 8-6 or better; 2-3-7-8 has under 15%. Against CO/BTN/SB pats, smooth 8-7 draws continue.</p>
+<p><strong>Decided:</strong> with my own pat T or rough 8 against a pat opponent, break vs tight players and keep it vs aggressive ones.</p>
+</blockquote>
+<ul>
+<li><strong>Stop auto-calling unimproved hands</strong><ul>
+<li>Fold hands that are drawing more than one card</li>
+<li>Fold if drawing facing two bets</li>
+<li>On the last draw, a one-card draw to a 9 counts as a two-card draw, since a 9 usually won’t win. Draw two to the 8-or-better cards, so fold it facing a bet</li>
+</ul>
+</li>
+<li><strong>Snowing</strong><ul>
+<li>Standing pat with a bad hand and barrel as a bluff through the last two streets</li>
+<li>Hand shouldn’t have potential to make a very good hand<ul>
+<li>Trips or two pair on second draw of low cards</li>
+</ul>
+</li>
+<li>Some indication from the cards that I have seen that it may be hard for my opponent(s) to improve</li>
+<li>Don’t do it in showdown dependent games</li>
+<li>Don't snow when your draw is good<ul>
+<li>Turn rough hands into snows after they miss, especially when you've seen several of the key low cards</li>
+</ul>
+</li>
+<li>Draw one to the smoother non-paired option, then stand pat<ul>
+<li>For example, keep 3-4-7-J rather than trips. The 2 → 1 → pat line looks more natural than 2 → pat or 3 → pat. If you catch a good card mid-snow, go back to drawing</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Staying pat</strong><ul>
+<li>Vs a pat hand that bets into me (draws 2 and 3): break a pat T with a smooth 7 draw with a deuce underneath and draw one, since they likely have better than a T</li>
+<li>In position<ul>
+<li>All 9s, all 10s, and jacks when I have a rough draw (9-8)</li>
+<li>Exception on the second draw: break a pat T with a smooth 8 draw with a deuce underneath (T-8-6-4-2 draws one to 8-6-4-2)</li>
+<li>If you raised a rough 8 on the second draw and get 3-bet: call and break, or fold. Never call down.</li>
+</ul>
+</li>
+<li>OOP<ul>
+<li>All 9s or better and 10s when I don’t have a very strong draw</li>
+<li>If you raised a rough 8 on the second draw and get 3-bet: call and break, or fold. Never call down.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Drawing two on the river against a pat hand needs about 6-7:1 with a smooth draw. Fold at around 4:1.</li>
+<li><strong>Betting patterns</strong><ul>
+<li>OOP draws 1 &amp; IP draws 2<ul>
+<li>Betting<ul>
+<li>OOP<ul>
+<li>Usually continues betting range, except for weakest draws</li>
+</ul>
+</li>
+<li>IP<ul>
+<li>Folds<ul>
+<li>Most D2s with no D1 option</li>
+</ul>
+</li>
+<li>Flats<ul>
+<li>Best D2s</li>
+<li>D1s</li>
+<li>Most pat 9s and weak 8s (freeze)</li>
+</ul>
+</li>
+<li>Value raises<ul>
+<li>Medium-good pat 8s &amp; better</li>
+</ul>
+</li>
+<li>Semibluff raises<ul>
+<li>Convertible Ts</li>
+</ul>
+</li>
+<li>Bluff raises<ul>
+<li>Snows</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>OOP response to raise<ul>
+<li>3bet strong pat 8s or better</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Drawing<ul>
+<li>OOP<ul>
+<li>IP calls<ul>
+<li>Pats all 9s and most Ts</li>
+</ul>
+</li>
+<li>IP raises<ul>
+<li>Pats 8s and most 9s, breaks Ts</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>IP<ul>
+<li>OOP pats<ul>
+<li>Pats all 8s and most 9s</li>
+</ul>
+</li>
+<li>OOP D1<ul>
+<li>Pats all Ts, usually draws J</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>OOP draws 2 &amp; IP draws 1<ul>
+<li>Betting<ul>
+<li>OOP<ul>
+<li>Checks range</li>
+</ul>
+</li>
+<li>IP<ul>
+<li>Bets most of range</li>
+<li>Can check weakest D1s<ul>
+<li>Can fold if bet and get raised</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>OOP response to bet<ul>
+<li>Fold<ul>
+<li>Unimproved D2s</li>
+</ul>
+</li>
+<li>Call<ul>
+<li>D1s</li>
+<li>Best D2s</li>
+</ul>
+</li>
+<li>Raise for value<ul>
+<li>Some pats 9s, most pat 8s, all pat 7s</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Drawing<ul>
+<li>OOP<ul>
+<li>Draw one with (T+ good draw) if IP bets</li>
+<li>Pat all 9s</li>
+</ul>
+</li>
+<li>IP<ul>
+<li>Generally break (9+ good draw) vs xr/pat</li>
+<li>Be very stubborn with pat 8s</li>
+<li>Pat all Ts, usually break Js, vs xc D1</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Both players draw 1<ul>
+<li>Betting<ul>
+<li>OOP<ul>
+<li>Generally only bets when pat, snowing, or they have a very good draw with very good blockers</li>
+<li>With a rough pat like 9-8-7<ul>
+<li>Bet and fold to a raise</li>
+<li>Checking and calling, then standing pat, is the worst line</li>
+<li>With a smooth draw underneath, bet and break if raised</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>IP<ul>
+<li>Flatting range similar to 1/2<ul>
+<li>Freeze slightly more pat 8s</li>
+</ul>
+</li>
+<li>Raise<ul>
+<li>Semibluffs<ul>
+<li>Best draws with best blockers</li>
+</ul>
+</li>
+<li>Stronger pat 8s</li>
+</ul>
+</li>
+<li>Facing check<ul>
+<li>Bet pat Ts or better, strong draws, snows</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Player draws 1 and the other pats<ul>
+<li>If I make a pat after they are already pat: bet only 8-6 or better, and check 8-7 and worse (pat Ts included)</li>
+<li>Betting<ul>
+<li>Pat hand always bets<ul>
+<li>Flop pat is stronger than turn pat</li>
+</ul>
+</li>
+<li>Player drawing usually continues to draw to 8x/7x and tosses 9/T</li>
+<li>Raise pat 86 or better, freezing 87</li>
+<li>Bluff raises are mostly snows, occasional semibluffs with good blockers</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>OOP draws 2 &amp; IP pats<ul>
+<li>OOP checks as default and IP bets because he thinks you're still drawing two<ul>
+<li>OOP can then check-raise if improve to a good pat</li>
+<li>Raise pat 86 or better, freezing 87</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Multiway<ul>
+<li>After flop 1/1/1<ul>
+<li>OOP betting range is stronger than in HU pots</li>
+</ul>
+</li>
+<li>Facing bet &amp; raise as 3rd player<ul>
+<li>Many D1s need to fold</li>
+</ul>
+</li>
+<li>Betting and raising thresholds are higher<ul>
+<li>Less likely to pat 9s OOP</li>
+</ul>
+</li>
+<li>OOP draw smooth, IP consider equity + implied odds</li>
+<li>Consider pot size when deciding whether to pat or break multiway<ul>
+<li>Bigger pot = more likely to take equity edge</li>
+<li>Smaller pot = more likely to consider implied odds</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="third-draw-and-showdown">Third draw and showdown</h2>
+<ul>
+<li>One draw left and opponents still drawing: often keep a 9-high and hope it holds</li>
+<li>Vs a single opponent who may still be drawing, standing pat with a T- or J-high can beat drawing</li>
+<li>Break a 9 to redraw when an opponent pats a likely better hand, I have a strong four-card draw to the 9, and the pot is big</li>
+<li><strong>Betting patterns</strong><ul>
+<li>Both me and my opponent draw one<ul>
+<li>Facing a bet, raise 8-6 and 8-5 as well as 7s</li>
+<li>Call only when the price beats the bettor's value-to-bluff ratio; fold vs players who never bluff (Haney)<ul>
+<li>Some opponents will be very polarized and will bet only if they have an 8 or better or if they make a pair</li>
+<li>Some opponents will bet a wide variety of hands</li>
+</ul>
+</li>
+<li>Balance betting and checking ranges</li>
+<li>Bluff<ul>
+<li>Use mostly 77+ and straights</li>
+</ul>
+</li>
+<li>Lead<ul>
+<li>All 7s and (85432) as they can b/3b</li>
+<li>Good 9s and better and bet-fold</li>
+</ul>
+</li>
+<li>Check-raise<ul>
+<li>86</li>
+<li>Player dependent as most players don’t value bet thin</li>
+</ul>
+</li>
+<li>Value bet<ul>
+<li>As wide as good Js / rough Ts</li>
+</ul>
+</li>
+<li>Bluff catching<ul>
+<li>22/33 are often better bluff catchers than K/A</li>
+<li>Do it more when I haven’t seen many ⅞</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>One player draws 1 and the other draws 2<ul>
+<li>Drawing 2 OOP<ul>
+<li>Mostly checks range</li>
+<li>Can lead a few bluffs and value hands that can B3B or can’t XR</li>
+</ul>
+</li>
+<li>Drawing 1 OOP<ul>
+<li>Value bet and bluff very aggressively</li>
+<li>Player drawing 2 will have a lot of difficult decisions with similar strength bluff catchers</li>
+</ul>
+</li>
+<li>IP drawing 1 facing check<ul>
+<li>Value bet Jx or better (sometimes Qx)</li>
+</ul>
+</li>
+<li>Ip drawing 2 facing check<ul>
+<li>Sometimes bet up to Jx or Qx<ul>
+<li>OOP often has a capped/condensed range</li>
+<li>Shift based on opponent</li>
+</ul>
+</li>
+<li>Bluff straights, flushes, two pair hands, and trips</li>
+<li>When a player goes from two cards to pat, he value-bets thinner (9-7 and better). Fold a pat 10 to his river bet</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>OOP draws 1 and IP pats<ul>
+<li>OOP<ul>
+<li>Contingent on when opponent patted<ul>
+<li>Earlier draws<ul>
+<li>Value threshold is around 87532</li>
+</ul>
+</li>
+<li>Final draw<ul>
+<li>Value bet medium-good 9s</li>
+<li>Can go widest when action was 1/2, B/C, 1/0</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Bluffs should come from smallest pairs<ul>
+<li>Want to unblock 9/T/J</li>
+<li>Opponent dependent<ul>
+<li>Some players never fold this spot while some overfold</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>When someone freezes you, check the river to him<ul>
+<li>Freezers bet thin and pay off a check-raise.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>IP<ul>
+<li>Facing check<ul>
+<li>Usually they have a bad 8 or a 9 and are going to automatically call on the end</li>
+<li>Check back unless I improve</li>
+<li>Generally value bet 875 &amp; better,</li>
+</ul>
+</li>
+<li>Sometimes go thinner (good 9x), especially when line looks snowy or pat came on final draw</li>
+<li>Some opponents will check and auto fold if I bet<ul>
+<li>Target them and bet the end when checked to until I get called</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>OOP pats and IP draws 1<ul>
+<li>An OOP 0/1 patting range is stronger than IP 1/0 patting range</li>
+<li>OOP<ul>
+<li>Bet snows, most 8x &amp; better, and sometimes strong 9x</li>
+<li>How wide to value bet depends on<ul>
+<li>How strong IPs average draw is</li>
+<li>Probablity of having snows</li>
+<li>Blockers</li>
+</ul>
+</li>
+<li>Defer to checking if unsure in close ICM spots</li>
+</ul>
+</li>
+<li>IP<ul>
+<li>Facing bet<ul>
+<li>Generally they either have a very good 8-6 or better or they’re bluffing</li>
+<li>Use basic pot odds to see how often they have to be bluffing for my call to be correct</li>
+<li>By calling with a very good but not unbeatable hands, opponent will often not break hands that they should</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Both players pat<ul>
+<li>Ranges usually influenced by betting round prior<ul>
+<li>OOP<ul>
+<li>Vs tough players / good value bettors<ul>
+<li>Check raise some value<ul>
+<li>XR bluff is a cool line with T7 unblocking 8/9</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Vs straightforward/passive players<ul>
+<li>Value bet good hands and give up weaker ones</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Multiway 1/1/1<ul>
+<li>Value betting threshold goes up<ul>
+<li>Tx rarely bets, 9x mixes</li>
+</ul>
+</li>
+<li>Burden of defense is shared<ul>
+<li>Bluffcatch more selectively as middle player facing a bet</li>
+</ul>
+</li>
+<li>Population exploits<ul>
+<li>Some players don’t value bet thin</li>
+<li>Bluff catch more vs overbluffers</li>
+<li>Bluffing can overperform vs straightforward players</li>
+</ul>
+</li>
+<li>The middle seat in a 3-way pot, after the first player checks, is the best bluffing spot. A bet into two players commands respect. Conversely, a 9-7 should fold to a bet into two players</li>
+</ul>
+</li>
+<li>Multiway pat vs two d1s<ul>
+<li>Check 8-7 or worse</li>
+<li>Bet 8-6 or better<ul>
+<li>Fold 8-6 to a raise</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+    </article>
+  </div>
+  <p class="foot">Source: <a href="https://github.com/23aatrain/phenom-scouting/blob/main/notes/2-7-triple-draw.md">notes/2-7-triple-draw.md</a> on GitHub.</p>
+</div>
+</body>
+</html>

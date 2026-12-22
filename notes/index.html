@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="../tools.html">← Study tools</a></p>
+  <h1>Strategy notes for mixed games</h1>
+  <p class="lead">My notes for each game: opening ranges, play after each draw or street, and exploits. Updated Dec 21, 2026 against published strategy, mostly Kevin Haney's Card Player series.</p>
+  <div class="cards"><a class="card" href="2-7-triple-draw.html"><div class="k">Limit draw</div><h2>2-7 Triple Draw</h2><p>4 sections</p></a><a class="card" href="badugi.html"><div class="k">Limit draw</div><h2>Badugi</h2><p>5 sections</p></a><a class="card" href="2-7-single-draw.html"><div class="k">No-limit draw</div><h2>2-7 Single Draw</h2><p>2 sections</p></a><a class="card" href="badeucy-badacey.html"><div class="k">Limit draw</div><h2>Badeucy / Badacey</h2><p>3 sections</p></a><a class="card" href="stud-high.html"><div class="k">Stud</div><h2>Stud High</h2><p>7 sections</p></a><a class="card" href="stud-8.html"><div class="k">Stud</div><h2>Stud 8-or-Better</h2><p>6 sections</p></a><a class="card" href="razz.html"><div class="k">Stud</div><h2>Razz and 2-7 Razz</h2><p>7 sections</p></a><a class="card" href="omaha.html"><div class="k">O8 · PLO · Big O</div><h2>Omaha</h2><p>7 sections</p></a><a class="card" href="holdem.html"><div class="k">Limit · NL</div><h2>Hold&#x27;em</h2><p>6 sections</p></a></div>
+  <article>
+<h2 id="decisions-from-the-dec-21-research-review">Decisions from the Dec 21 research review</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Spot</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2-7 TD BB vs a button open</td>
+<td>3-bet the best one-card draws, call the rest</td>
+</tr>
+<tr>
+<td>2-7 TD BB vs an early open</td>
+<td>Kept mine: defend the button range</td>
+</tr>
+<tr>
+<td>2-7 TD SB first in</td>
+<td>Kept mine: may limp (w)2 three-card draws</td>
+</tr>
+<tr>
+<td>2-7 TD SB vs an early open</td>
+<td>Haney: 3-bet smooth one-card draws, no two-card deuce 3-bets OOP, fold 3-4-6-7 / 3-4-7-8</td>
+</tr>
+<tr>
+<td>2-7 TD facing a cold 3-bet</td>
+<td>Kept mine: call playable two-card draws</td>
+</tr>
+<tr>
+<td>2-7 TD opening ranges</td>
+<td>Kept mine</td>
+</tr>
+<tr>
+<td>2-7 TD pat vs pat after the 2nd draw</td>
+<td>Break vs tight players, keep vs aggressive ones</td>
+</tr>
+<tr>
+<td>2-7 TD river bluff-catching</td>
+<td>Haney: call only when the price beats the bettor's bluff rate</td>
+</tr>
+<tr>
+<td>Badugi SB facing a raise</td>
+<td>Haney: 3-bet or fold</td>
+</tr>
+<tr>
+<td>Badugi Q badugis</td>
+<td>Kept mine: open from the HJ</td>
+</tr>
+<tr>
+<td>2-7 Single Draw value bets</td>
+<td>Kept mine: good T in position, sometimes a good J OOP</td>
+</tr>
+<tr>
+<td>2-7 Single Draw pairs</td>
+<td>Low pairs can call a likely snow</td>
+</tr>
+<tr>
+<td>2-7 Single Draw check-raising</td>
+<td>Ohel: mix in some check-raises with strong hands</td>
+</tr>
+<tr>
+<td>Stud High 4th street</td>
+<td>Fold an unimproved small pair to a strong bet</td>
+</tr>
+<tr>
+<td>Stud 8 kings with an ace behind</td>
+<td>Kept mine: never call</td>
+</tr>
+<tr>
+<td>NL Hold'em river stabs</td>
+<td>Fold to normal passive leads; call only tiny stabs into checked-down pots</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="main-sources">Main sources</h2>
+<ul>
+<li>Kevin Haney, Card Player: <a href="https://cardplayer.com/cardplayer-poker-magazines/66442-alexandros-kolonias-33-17/articles/24050-deuce-to-seven-triple-draw-lowball-big-blind-defense">2-7 TD big blind defense</a>, <a href="https://cardplayer.com/cardplayer-poker-magazines/66440-farid-jattin-33-15/articles/24031-deuce-to-seven-triple-draw-lowball-small-blind-play">small blind play</a>, <a href="https://cardplayer.com/cardplayer-poker-magazines/66434-michael-soyza-33-9/articles/23970-deuce-to-seven-triple-draw-lowball-examining-open-ranges-equities-and-positional-considerations">open ranges</a>, <a href="https://www.cardplayer.com/poker-news/26527-triple-draw-poker-strategy-playing-against-a-pat-hand">playing against a pat hand</a>, <a href="https://www.cardplayer.com/poker-news/25291-poker-strategy-with-kevin-haney-badugi-opening-standards">Badugi opening standards</a>, <a href="https://www.cardplayer.com/cardplayer-poker-magazines/66444-daniel-dvoress-33-19/articles/24071-badugi-playing-against-a-raise">Badugi playing against a raise</a>, <a href="https://www.cardplayer.com/cardplayer-poker-magazines/66487-the-greatest-50-poker-players-35-9/articles/24506-a-better-way-to-play-razz-2-7-stud-lowball-explained">2-7 Razz</a></li>
+<li>Randy Ohel, Card Player: <a href="https://cardplayer.com/poker-news/24126-poker-strategy-snowing-in-no-limit-2-7-single-draw-with-randy-ohel">snowing in NL 2-7 single draw</a></li>
+<li>PokerNews: <a href="https://www.pokernews.com/strategy/playing-small-pairs-kickers-2103.htm">small pairs in stud</a>, <a href="https://www.pokernews.com/strategy/evaluating-fourth-street-razz-decisions-5875.htm">Razz 4th street</a></li>
+<li>BlackRain79: <a href="https://www.blackrain79.com/2016/02/bluffing-river-like-pro-at-micros.html">bluffing the river at the micros</a></li>
+</ul>
+  </article>
+</div>
+</body>
+</html>

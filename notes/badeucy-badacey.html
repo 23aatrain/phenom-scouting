@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badeucy / Badacey notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="index.html">← All strategy notes</a></p>
+  <h1>Badeucy / Badacey</h1>
+  <p class="lead">My strategy notes (Limit draw). Green boxes are changes from the Dec 21, 2026 research review; gold boxes are research I looked at and chose not to adopt.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pre-draw">Pre Draw</a><a href="#flop-strategies">Flop Strategies</a><a href="#second-third-draw-concepts">Second/Third Draw Concepts</a><div class="games"><b>Other games</b><a href="2-7-triple-draw.html">2-7 Triple Draw</a><a href="badugi.html">Badugi</a><a href="2-7-single-draw.html">2-7 Single Draw</a><a href="badeucy-badacey.html" aria-current="page">Badeucy / Badacey</a><a href="stud-high.html">Stud High</a><a href="stud-8.html">Stud 8-or-Better</a><a href="razz.html">Razz and 2-7 Razz</a><a href="omaha.html">Omaha</a><a href="holdem.html">Hold&#x27;em</a></div></nav>
+    <article>
+<h2 id="pre-draw">Pre Draw</h2>
+<ul>
+<li><strong>Basics</strong><ul>
+<li>Early in hand, prioritize making a badugi</li>
+<li>In early position, fold unless I have at least 3 rainbow low cards<ul>
+<li>7- in badacey</li>
+<li>7- and smooth or 6- and rough in badeucy</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>In late position, more speculative made badugis and one way hands can get played</li>
+<li>With rough 2 way hands, usually draw a line in the sand and either 3bet or fold</li>
+<li>Badeucy starting hands (cards in parentheses are different suits, a card outside matches one of their suits)</li>
+<li>Badeucy premium: (2-4-6-7)5, (2-3-5-8)6; very strong: (2-3-4-7), (3-4-5-8)</li>
+<li>Badeucy strong, often draw one: (2-4-7)5, (2-3-4)8; standard: (2-3-5), (2-6-7), (2-5-8)</li>
+<li>Badeucy no-deuce but playable: (3-4-5), (3-4-6), (3-5-6); mediocre, MP/LP only: (3-4-7), (3-5-7), (3-4-8), (4-5-7)</li>
+<li>Badeucy LP steals: (5-6-7), (3-7-8), (5-7-8), (2-3)7, (2-3)4; BTN opens and blind defense: (2-3), (2-4), (2-5)</li>
+<li>Badacey: any rainbow three-card 6 or better is generally playable; top-heavy 3-4-6 / 4-5-6 cause trouble early; muck even 3-4-5 or A-5-6 facing a raise and a 3-bet</li>
+<li>Badacey 7s are weaker than Badeucy 8s</li>
+</ul>
+<h2 id="flop-strategies">Flop Strategies</h2>
+<ul>
+<li>Rarely fold flop</li>
+<li><strong>Player drawing fewer cards on 1st draw generally bets flop</strong><ul>
+<li>Don’t bet if you don’t improve in a D2/D3 scenario</li>
+</ul>
+</li>
+<li>Multiway, think about merits of XR vs lead based on strength of opponents’ ranges</li>
+<li>After one draw, we become more likely to keep multiple cards of a suit if we can make a good low</li>
+<li>IP vs D3, look to draw fewer cards in close spots to maximize turn fold equity</li>
+<li>Multiway, continue to prioritize the badugi</li>
+<li>Use blockers to inform close decisions</li>
+<li>Badeucy first draw: ~57% to improve (4% make an 8-low and a badugi, 14% an 8-or-better badugi, 5% an 8-low without the badugi, 34% a four-card 8-or-better)</li>
+<li>Break a 9-J badugi to keep both halves alive: with 2c 3h 5d 9s Js, break and draw two</li>
+<li>Count both rank and suit removal when judging draws</li>
+</ul>
+<h2 id="second-third-draw-concepts">Second/Third Draw Concepts</h2>
+<ul>
+<li>More folding happens on the turn</li>
+<li>Vs pat hands, only continue premium D2s</li>
+<li><strong>Consider action to decide how likely it is opponent already has badugi</strong><ul>
+<li>Make decisions accordingly on how to draw</li>
+</ul>
+</li>
+<li>Sometimes pat hands have to play passively / defensively</li>
+<li>Multiway, be very careful cold calling vs bet and raise without pat hand or badugi</li>
+<li>Later draws: keep any improvement toward an 8-low, even without a badugi</li>
+</ul>
+    </article>
+  </div>
+  <p class="foot">Source: <a href="https://github.com/23aatrain/phenom-scouting/blob/main/notes/badeucy-badacey.md">notes/badeucy-badacey.md</a> on GitHub.</p>
+</div>
+</body>
+</html>

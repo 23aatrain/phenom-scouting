@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stud 8-or-Better notes · Phenom Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--paper:#fbfcfb;--ink:#17201c;--muted:#5d6a64;--line:#d5dcd8;--felt:#1d6b4f;--felt-soft:#dcebe4;--gold:#8a6a12;--gold-soft:#f5ecd2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--paper:#17201c;--ink:#e8efeb;--muted:#9aa8a1;--line:#2a3631;--felt:#4fb88d;--felt-soft:#1c3329;--gold:#e0c070;--gold-soft:#2e2814;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(16px,4vw) 48px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--felt)}
+.crumb{margin:18px 0 0;font-size:13px}.crumb a{color:var(--felt);font-weight:600;text-decoration:none}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.toc b{display:block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--felt)}
+.toc .games{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toc .games a{color:var(--muted);font-size:13px}.toc .games a[aria-current="page"]{color:var(--felt);font-weight:600}
+article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px clamp(16px,3vw,32px) 28px}
+article h2{font-family:var(--display);font-weight:700;font-size:22px;margin:28px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article h2:first-child{border-top:0}
+article h3{font-family:var(--display);font-weight:700;font-size:17px;margin:20px 0 8px}
+article ul{padding-left:20px;margin:6px 0}article li{margin:3px 0}article li>ul{margin:2px 0}
+article ul ul{border-left:2px solid var(--felt-soft);padding-left:16px;margin-left:-4px}
+article strong{color:var(--ink)}
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--felt-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--felt);background:var(--felt-soft);border-radius:0 10px 10px 0}
+blockquote p{margin:4px 0}
+blockquote.kept{border-left-color:var(--gold);background:var(--gold-soft)}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a{color:var(--felt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:6px 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.card:hover,.card:focus-visible{border-color:var(--felt);outline:none}
+.card .k{font-size:13px;color:var(--felt);font-weight:600}.card h2{font-family:var(--display);font-size:19px;margin:2px 0 4px;border:0;padding:0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="../#cards" class="tab">Player cards</a>
+    <a href="../#table" class="tab">My table</a>
+    <a href="../tools.html" class="tab" aria-current="page">Study tools</a>
+  </nav>
+  <p class="crumb"><a href="index.html">← All strategy notes</a></p>
+  <h1>Stud 8-or-Better</h1>
+  <p class="lead">My strategy notes (Stud). Green boxes are changes from the Dec 21, 2026 research review; gold boxes are research I looked at and chose not to adopt.</p>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#intro">Intro</a><a href="#third-street">Third street</a><a href="#fourth-street">Fourth street</a><a href="#fifth-street">Fifth street</a><a href="#sixth-street">Sixth street</a><a href="#seventh-street">Seventh street</a><div class="games"><b>Other games</b><a href="2-7-triple-draw.html">2-7 Triple Draw</a><a href="badugi.html">Badugi</a><a href="2-7-single-draw.html">2-7 Single Draw</a><a href="badeucy-badacey.html">Badeucy / Badacey</a><a href="stud-high.html">Stud High</a><a href="stud-8.html" aria-current="page">Stud 8-or-Better</a><a href="razz.html">Razz and 2-7 Razz</a><a href="omaha.html">Omaha</a><a href="holdem.html">Hold&#x27;em</a></div></nav>
+    <article>
+<h2 id="intro">Intro</h2>
+<ul>
+<li><strong>Ante and bring-in determine how loose or tight to play</strong><ul>
+<li>Bigger ante = looser play</li>
+</ul>
+</li>
+<li>Play fourth street loose, fifth street somewhat tighter, and really tighten up on sixth street</li>
+<li><strong>Board-locked: the nuts</strong><ul>
+<li>Situation where my opponent cannot possibly have my hand beaten for half or all the pot with their current board</li>
+<li>Can jam the hand with impunity</li>
+</ul>
+</li>
+<li><strong>Apply pressure on later streets</strong><ul>
+<li>Situations where someone has a very face-up hand and I can raise to force them to fold<ul>
+<li>Exploitative line to use time-to-time</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="third-street">Third street</h2>
+<blockquote class="kept"><p><strong>Research, kept my rule:</strong> Haney says kings are about 50/50 against a bare low draw. I keep never calling with an ace behind.</p>
+</blockquote>
+<ul>
+<li><strong>Playable hands</strong><ul>
+<li>Always playable from every position facing any action<ul>
+<li>All roll-ups (3 of a kind)</li>
+<li>All forms of a pair of aces</li>
+<li>With roll-ups, raise and re-raise to push out low draws (trips rarely make a low); avoid re-raising 9s or better into an overcard</li>
+</ul>
+</li>
+<li>Multi-way hands<ul>
+<li>Any three low suited hands</li>
+<li>Any three connected low cards<ul>
+<li>Fewer gaps between the cards the stronger the hand</li>
+<li>Lower the cards the more the hand favors multi-way play</li>
+<li>Consider the dead cards</li>
+</ul>
+</li>
+<li>Any three wheel cards<ul>
+<li>Drawing to the best possible low to win the low half of the pot</li>
+<li>Some chance at the high via making a straight or back-dooring a random high hand</li>
+</ul>
+</li>
+<li>Three straight flush cards</li>
+<li>Unconnected low cards (Razz-type hands): rarely raise; play vs several high hands, never heads-up or vs a better low</li>
+<li>Three-flush lows: don't overplay; fold if no help by 4th or 5th or if the outs are dead</li>
+</ul>
+</li>
+<li>Shorthanded hands (heads-up or three-handed)<ul>
+<li>High-low hands (8-7-5) + (8-7-4) and high-low pair hands (8-8-3) + (7-7-4) are underrated</li>
+<li>Small pair + ace kicker: usually fold; play only heads-up to isolate a higher pair, and fold if outs are dead or there's no realistic low</li>
+</ul>
+</li>
+<li>Big-Pairs and high hands<ul>
+<li>Kings and Queens can be playable but only when short-handed or heads-up</li>
+<li>Should not be calling when there is an ace behind<ul>
+<li>Too vulnerable</li>
+</ul>
+</li>
+<li>Buried big pairs are more valuable than split big pairs</li>
+</ul>
+</li>
+<li>Steal hands<ul>
+<li>Situation where I may have the only low card up or when it folds around to me and I’m a position or two away from the bring-in</li>
+<li>Hand selection<ul>
+<li>Razz hands that can only make a mediocre low</li>
+<li>JJ, TT, 99</li>
+<li>Connected high cards</li>
+</ul>
+</li>
+<li>Play high hands aggressively, straightforwardly, and in an exploitative manner</li>
+<li>Bring-in is more dangerous in Stud/8 than in razz or stud<ul>
+<li>Fewer auto-steal spots</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Overall</strong><ul>
+<li>Try and take the same lines with different types of hands</li>
+<li>Less incentive to push equity early on<ul>
+<li>Slight equity advantages</li>
+<li>Opponent’s mistakes later in the hand become less magnified when the pot is bloated early on</li>
+</ul>
+</li>
+<li>Up-cards and dead-cards are important<ul>
+<li>Can open wider if opponent’s hands are very dead and also contain cards that are generally poor</li>
+<li>My up-card is a big factor when it comes to fold equity and deception</li>
+</ul>
+</li>
+<li>Consider building a limping range with a strong board behind</li>
+<li>Call raises with low hands (need a low card on 4th first); re-raise with strong high hands to thin the field</li>
+<li>Respect an aggressive ace up: it represents both high and low, weigh it with dead cards and the action</li>
+</ul>
+</li>
+</ul>
+<h2 id="fourth-street">Fourth street</h2>
+<ul>
+<li><strong>Connected low board generally takes the lead over one big pair</strong><ul>
+<li>If high board and low board both catch a low card, action is generally checked over to the low</li>
+</ul>
+</li>
+<li><strong>Heads-up pots</strong><ul>
+<li>Continue to fifth street with a high frequency<ul>
+<li>Even with the weakest possible holdings, I will likely have the correct price to continue</li>
+</ul>
+</li>
+<li>Reasons for not continuing<ul>
+<li>Facing two bets</li>
+<li>Other player has hit the worse possible card<ul>
+<li>They catch good and I catch bad and they’re not in a steal spot and I’m not near top of range on 3rd</li>
+<li>They pair their door card and I have a worse high hand with no low potential</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Generally need ~25% equity to continue</li>
+</ul>
+</li>
+<li><strong>Multi-way</strong><ul>
+<li>Be cautious of the squeeze if I have the worst board<ul>
+<li>Be aware of who is willing to squeeze light</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="fifth-street">Fifth street</h2>
+<ul>
+<li>Big pairs usually re-take the equity lead if low board catches bad</li>
+<li>Be careful as high hand vs LLL board as I can be getting freerolled</li>
+<li>Can start folding raggedy low draws or big pairs vs very scary boards</li>
+<li>Raggedy lock lows should often try to keep pot multiway between two high boards</li>
+<li>Proceed cautiously if only one card behind and with marginal holdings</li>
+<li>One-way hand vs a board that could scoop: don't invest heavily; fold one-way hands in small pots when beaten</li>
+<li><strong>Math</strong><ul>
+<li>Typical price in HU SRP will be ~3.5/1<ul>
+<li>Varies based on antes</li>
+</ul>
+</li>
+<li>Need 22.2% direct equity to call and 35.3% to call down blindly</li>
+<li>Actual equity needed is about 31-32%</li>
+</ul>
+</li>
+</ul>
+<h2 id="sixth-street">Sixth street</h2>
+<ul>
+<li>Not a ton of folding in general</li>
+<li>More concerned with hand vs range than range vs range when deciding whether to bet</li>
+<li>Generally check to any board with 4 low cards</li>
+<li>Count my low outs: if I can't make five different low cards with the cards to come, I'm playing for high only and should price it that way</li>
+<li><strong>If opponent has 3 low cards and I have a high hand evaluate:</strong><ul>
+<li>How strong my high is</li>
+<li>How likely is my opponent to have a current scoop or scoop potential</li>
+</ul>
+</li>
+</ul>
+<h2 id="seventh-street">Seventh street</h2>
+<ul>
+<li><strong>When in doubt, call</strong><ul>
+<li>Be cognizant of the likelihood to possibly scoop a pot with a weak high-hand and make lighter calls when receiving compelling odds</li>
+<li>Be extremely cautious when considering folding a hand with any sort of showdown value against an opponent with a low board</li>
+</ul>
+</li>
+<li>Aggresively raise with my made lows facing hands that are clearly only attempting to win the high portion of the pot or hoping that I missed a low and are now scooping</li>
+<li><strong>Be very careful with outright bluffing</strong><ul>
+<li>Opponent will call if they have reasonable chance to win either side</li>
+</ul>
+</li>
+</ul>
+    </article>
+  </div>
+  <p class="foot">Source: <a href="https://github.com/23aatrain/phenom-scouting/blob/main/notes/stud-8.md">notes/stud-8.md</a> on GitHub.</p>
+</div>
+</body>
+</html>
